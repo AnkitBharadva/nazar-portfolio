@@ -148,7 +148,7 @@ export default function MojDemo() {
         href="/projects/moj"
         className="mt-6 inline-block text-sm font-semibold text-[#f3efe4] underline-offset-4 hover:underline"
       >
-        <span aria-hidden="true">▶</span> Inspect the pipeline
+        Read the Moj case study
       </Link>
     </div>
   );

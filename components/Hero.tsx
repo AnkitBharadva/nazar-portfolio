@@ -77,7 +77,7 @@ export default function Hero({
           </div>
         </div>
 
-        {/* Text column — name, intro, interests, actions, stats. */}
+        {/* Text column — name, tagline, actions, intro, interests, stats. */}
         <div>
           {/* Dateline: the location with a diamond marker, in the theme's
               gold — the hero is the cover, so it carries no section
@@ -102,37 +102,23 @@ export default function Hero({
             </div>
             {profile.tagline ? (
               <p
-                className="fade-up mt-6 font-sans text-xl font-bold leading-snug tracking-[-0.01em] sm:text-2xl"
+                className="fade-up mt-8 font-sans text-2xl font-bold leading-snug tracking-[-0.01em] sm:text-3xl"
                 style={{ animationDelay: "100ms" }}
               >
                 {profile.tagline}
               </p>
             ) : null}
-            <p
-              className="fade-up mt-4 max-w-xl leading-relaxed text-ink-soft"
-              style={{ animationDelay: "220ms" }}
-            >
-              {profile.bio}
-            </p>
 
-            <ul
-              className="fade-up mt-6 flex flex-wrap gap-2"
-              style={{ animationDelay: "340ms" }}
-              aria-label="Interests"
-            >
-              {profile.interests.map((interest) => (
-                <li
-                  key={interest}
-                  className="border border-hairline bg-white px-2.5 py-1 font-mono text-xs text-ink-soft"
-                >
-                  {interest}
-                </li>
-              ))}
-            </ul>
-
+            {/* The two actions sit directly under the tagline, so the
+                first screen is about Ankit and the choice is immediate —
+                on mobile they land well before the Moj demo, no
+                scrolling through the interaction to reach them.
+                Explore is the primary (filled); Résumé is the secondary
+                (bordered). GitHub lives in Connect, the footer and the
+                Repo #00 block, so it left this row. */}
             <div
-              className="fade-up mt-8 flex flex-wrap gap-3"
-              style={{ animationDelay: "460ms" }}
+              className="fade-up mt-7 flex flex-wrap gap-3"
+              style={{ animationDelay: "220ms" }}
             >
               <a
                 href="#projects"
@@ -140,29 +126,21 @@ export default function Hero({
               >
                 Explore my work
               </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="px-1 py-2.5 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
-              >
-                GitHub
-              </a>
               {profile.resumeUrl ? (
                 <a
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-1 py-2.5 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
+                  className="border border-ink px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
-                  Resume
+                  Résumé
                 </a>
               ) : (
                 <Link
                   href="/resume"
-                  className="px-1 py-2.5 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
+                  className="border border-ink px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
-                  Resume
+                  Résumé
                 </Link>
               )}
               {admin && (
@@ -175,6 +153,28 @@ export default function Hero({
                 </button>
               )}
             </div>
+
+            <p
+              className="fade-up mt-7 max-w-xl leading-relaxed text-ink-soft"
+              style={{ animationDelay: "340ms" }}
+            >
+              {profile.bio}
+            </p>
+
+            <ul
+              className="fade-up mt-6 flex flex-wrap gap-2"
+              style={{ animationDelay: "460ms" }}
+              aria-label="Interests"
+            >
+              {profile.interests.map((interest) => (
+                <li
+                  key={interest}
+                  className="border border-hairline bg-white px-2.5 py-1 font-mono text-xs text-ink-soft"
+                >
+                  {interest}
+                </li>
+              ))}
+            </ul>
 
             {/* At-a-glance stats — derived from the data, shown here only */}
             <dl

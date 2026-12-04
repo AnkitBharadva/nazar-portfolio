@@ -19,18 +19,17 @@ export default function Masthead({
           <EvilEye size={34} className="shrink-0" />
           <span className="truncate font-display text-base font-semibold leading-none sm:text-lg">{name}</span>
         </Link>
+        {/* Simplified nav (Dec 2026): Work · Notes · About · Contact,
+            with Résumé as a separate filled button. Experience and
+            Honours no longer get their own links — they sit under
+            About, as chapters of the same story. The Résumé button
+            stays visible on mobile, where the text links hide. */}
         <nav className="ml-auto flex shrink-0 items-center gap-4 sm:gap-6" aria-label="Sections">
-          <Link
-            href="/#about"
-            className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
-          >
-            About
-          </Link>
           <Link
             href="/#projects"
             className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
           >
-            Projects
+            Work
           </Link>
           <Link
             href="/notes"
@@ -39,22 +38,22 @@ export default function Masthead({
             Notes
           </Link>
           <Link
-            href="/#experience"
+            href="/#about"
             className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
           >
-            Experience
-          </Link>
-          <Link
-            href="/#achievements"
-            className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
-          >
-            Achievements
+            About
           </Link>
           <Link
             href="/#connect"
             className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
           >
-            Connect
+            Contact
+          </Link>
+          <Link
+            href="/resume"
+            className="bg-ink px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-accent-deep"
+          >
+            Résumé
           </Link>
           {/* No sign-in button for visitors: the admin entry is the secret
               /nazar link, so nobody can even see there's a door. The badge
@@ -80,16 +79,10 @@ export default function Masthead({
       <nav className="border-t border-hairline sm:hidden" aria-label="Sections">
         <div className="mx-auto flex w-full max-w-6xl items-center gap-6 px-5 py-2">
           <Link
-            href="/#about"
-            className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
-          >
-            About
-          </Link>
-          <Link
             href="/#projects"
             className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
           >
-            Projects
+            Work
           </Link>
           <Link
             href="/notes"
@@ -98,22 +91,16 @@ export default function Masthead({
             Notes
           </Link>
           <Link
-            href="/#experience"
+            href="/#about"
             className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
           >
-            Experience
-          </Link>
-          <Link
-            href="/#achievements"
-            className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
-          >
-            Achievements
+            About
           </Link>
           <Link
             href="/#connect"
             className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
           >
-            Connect
+            Contact
           </Link>
         </div>
       </nav>
