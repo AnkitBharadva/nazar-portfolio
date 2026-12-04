@@ -13,7 +13,7 @@
   --color-veil: #101c33;
 
   --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
@@ -43,6 +43,18 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+/* The display face runs with Fraunces' SOFT axis at full and WONK on:
+   rounded, soft serifs and the slightly irregular letterforms (the
+   drooping t, the hooked a) that give the headings their character.
+   opsz is left unset so the browser's optical sizing still adapts the
+   outlines to each size. Unlayered on purpose — it must override the
+   generated font-display utility, which only sets the family. */
+.font-display {
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
 }
 
 ::selection {

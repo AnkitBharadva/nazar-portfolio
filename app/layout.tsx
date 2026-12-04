@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { DM_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteUrl } from "@/lib/siteUrl";
@@ -8,18 +8,21 @@ import CursorCharm from "@/components/CursorCharm";
 const display = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
-  // 700 is unused anywhere (no font-bold); 500/600 cover every display use.
-  // Italic is loaded for the hero name: the surname line is set in the
-  // true Fraunces italic, not a browser-synthesised oblique.
-  weight: ["500", "600"],
+  // Full variable weight range plus the SOFT and WONK axes: the soft,
+  // rounded serifs and the wonky letterforms are switched on in
+  // globals.css (.font-display) — that pairing is what gives the
+  // headings their warm, editorial feel. Italic is loaded for the hero
+  // name: the surname line is set in the true Fraunces italic, not a
+  // browser-synthesised oblique.
+  axes: ["SOFT", "WONK", "opsz"],
   style: ["normal", "italic"],
 });
 
-const sans = IBM_Plex_Sans({
+const sans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  // 700 is the hero tagline's bold.
-  weight: ["400", "500", "600", "700"],
+  // Variable file: every weight in use (400 body, 500, 600, 700 for the
+  // hero tagline's bold) comes from the one font.
 });
 
 const mono = IBM_Plex_Mono({
