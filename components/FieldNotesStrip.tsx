@@ -4,11 +4,13 @@ import type { Note } from "@/lib/types";
 import { sortNotes } from "@/lib/notes";
 
 /**
- * The Field Notes band — it sits where the old nazar-concept strip
- * sat, between the hero and the work. The portfolio shows what was
- * built; this previews the newest note on why it was built that way.
- * (The seal mechanic itself is now explained in the Projects header,
- * and the "Built by the guy who ships." sign-off moved to the footer.)
+ * The Field Notes band — it sits after the Experience section
+ * (it originally sat under the hero, where the nazar-concept strip
+ * was; Ankit moved it down the page on Dec 5). The portfolio shows
+ * what was built; this previews the newest note on why it was built
+ * that way. (The seal mechanic itself is explained in the Projects
+ * header, and the "Built by the guy who ships." sign-off lives in
+ * the footer.)
  *
  * Renders nothing when there are no notes, so an empty notes file
  * never leaves a hollow band on the page.

@@ -237,8 +237,8 @@ by default:
 ## Field Notes
 
 Short first-person write-ups of single engineering decisions — the
-problem, what was tried, what was learned. The homepage band under the
-hero previews the newest note; the index lives at `/notes` and each
+problem, what was tried, what was learned. The homepage band after
+the Experience section previews the newest note; the index lives at `/notes` and each
 note at `/notes/<slug>`. Content is `data/notes.json` (read through
 the same store as everything else, so GitHub mode serves it live); a
 note whose `relatedProject` names a project id gets a link block on

@@ -166,13 +166,6 @@ export default function Portfolio({
           admin={admin}
           onEditProfile={() => setPanel({ kind: "profile" })}
         />
-        <FieldNotesStrip
-          notes={data.notes}
-          admin={admin}
-          onAddNote={() => setPanel({ kind: "note", note: null })}
-          onEditNote={(n) => setPanel({ kind: "note", note: n })}
-          onRemoveNote={removeNote}
-        />
         <ProjectsSection
           projects={data.projects}
           unlocked={unlocked}
@@ -190,6 +183,13 @@ export default function Portfolio({
           onAdd={() => setPanel({ kind: "experience", experience: null })}
           onEdit={(e) => setPanel({ kind: "experience", experience: e })}
           onRemove={removeExperience}
+        />
+        <FieldNotesStrip
+          notes={data.notes}
+          admin={admin}
+          onAddNote={() => setPanel({ kind: "note", note: null })}
+          onEditNote={(n) => setPanel({ kind: "note", note: n })}
+          onRemoveNote={removeNote}
         />
         <Achievements
           achievements={data.achievements}
