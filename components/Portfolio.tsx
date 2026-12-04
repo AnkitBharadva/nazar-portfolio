@@ -16,7 +16,7 @@ import Hero from "./Hero";
 import Achievements from "./Achievements";
 import ExperienceSection from "./Experience";
 import Connect from "./Connect";
-import ConceptStrip from "./ConceptStrip";
+import FieldNotesStrip from "./FieldNotesStrip";
 import ProjectsSection from "./ProjectsSection";
 import Footer from "./Footer";
 import dynamic from "next/dynamic";
@@ -160,7 +160,7 @@ export default function Portfolio({
           admin={admin}
           onEditProfile={() => setPanel({ kind: "profile" })}
         />
-        <ConceptStrip />
+        <FieldNotesStrip notes={data.notes} />
         <ProjectsSection
           projects={data.projects}
           unlocked={unlocked}

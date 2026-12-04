@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import SiteImage from "./SiteImage";
 import Link from "next/link";
-import type { Project } from "@/lib/types";
+import type { Note, Project } from "@/lib/types";
 import type { RepoScreenshot } from "@/lib/screenshots";
 import {
   getUnlockedServerSnapshot,
@@ -31,6 +31,7 @@ export default function CaseStudy({
   screenshots,
   profileName,
   github,
+  relatedNote,
 }: {
   project: Project;
   index: number;
@@ -40,6 +41,8 @@ export default function CaseStudy({
   screenshots: RepoScreenshot[];
   profileName: string;
   github: string;
+  /** The Field Note written about this project, when one exists. */
+  relatedNote: Note | null;
 }) {
   const unlockedList = useSyncExternalStore(
     subscribeUnlocked,
@@ -369,6 +372,28 @@ export default function CaseStudy({
               </section>
             )}
           </div>
+
+          {/* Related Field Note — the why behind this build, when a
+              note exists for the project. */}
+          {relatedNote && (
+            <aside className="mt-16 border border-hairline bg-paper-deep px-5 py-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+                Field Note
+              </p>
+              <p className="mt-2 font-display text-xl font-medium leading-snug sm:text-2xl">
+                {relatedNote.title}
+              </p>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-soft">
+                {relatedNote.excerpt}
+              </p>
+              <Link
+                href={`/notes/${relatedNote.slug}`}
+                className="mt-3 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
+              >
+                Read the field note
+              </Link>
+            </aside>
+          )}
 
           {/* Prev / next — always reachable */}
           <nav

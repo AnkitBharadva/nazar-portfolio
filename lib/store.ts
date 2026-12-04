@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
-import type { Achievement, Experience, Profile, Project, SiteData } from "./types";
+import type { Achievement, Experience, Note, Profile, Project, SiteData } from "./types";
 import { getGitHubConfig, githubReadFile, githubWriteFile } from "./github";
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -12,6 +12,7 @@ const FILES = {
   profile: "data/profile.json",
   achievements: "data/achievements.json",
   experience: "data/experience.json",
+  notes: "data/notes.json",
 } as const;
 
 type DataKey = keyof typeof FILES;
@@ -27,6 +28,8 @@ function localPath(key: DataKey): string {
       return path.join(process.cwd(), "data", "achievements.json");
     case "experience":
       return path.join(process.cwd(), "data", "experience.json");
+    case "notes":
+      return path.join(process.cwd(), "data", "notes.json");
   }
 }
 
@@ -74,13 +77,14 @@ async function writeJson<T>(key: DataKey, value: T): Promise<void> {
 }
 
 export async function getSiteData(): Promise<SiteData> {
-  const [profile, projects, achievements, experience] = await Promise.all([
+  const [profile, projects, achievements, experience, notes] = await Promise.all([
     readJson<Profile>("profile"),
     readJson<Project[]>("projects"),
     readJson<Achievement[]>("achievements"),
     readJson<Experience[]>("experience"),
+    readJson<Note[]>("notes"),
   ]);
-  return { profile, projects, achievements, experience };
+  return { profile, projects, achievements, experience, notes };
 }
 
 /**

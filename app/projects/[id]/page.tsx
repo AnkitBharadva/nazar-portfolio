@@ -64,6 +64,8 @@ export default async function ProjectPage({
   const prev = index > 0 ? data.projects[index - 1] : null;
   const next =
     index < data.projects.length - 1 ? data.projects[index + 1] : null;
+  const relatedNote =
+    data.notes.find((n) => n.relatedProject === project.id) ?? null;
 
   return (
     <CaseStudy
@@ -75,6 +77,7 @@ export default async function ProjectPage({
       screenshots={getScreenshots(project.id)}
       profileName={data.profile.name}
       github={data.profile.github}
+      relatedNote={relatedNote}
     />
   );
 }

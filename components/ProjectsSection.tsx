@@ -98,6 +98,14 @@ export default function ProjectsSection({
         <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Projects</h2>
       </div>
 
+      {/* The seal mechanic, stated once — it used to live in the strip
+          above; that band is the Field Notes preview now. */}
+      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+        Four projects are on show. The rest of the collection starts sealed
+        behind the evil eye — click a card&apos;s lemon-chilli, the nazar
+        lifts, and the case study opens.
+      </p>
+
       {/* Repo #00 — the origin. The profile README quote lives here and nowhere else. */}
       <div className="mt-8 flex flex-col gap-4 border border-hairline bg-paper-deep px-5 py-5 sm:flex-row sm:items-center sm:gap-6">
         <EvilEye size={56} />

@@ -19,7 +19,7 @@ function validDate(value: string | undefined): Date | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { projects } = await getSiteData();
+  const { projects, notes } = await getSiteData();
 
   // The homepage changes whenever projects change, so its lastModified is
   // the most recent project update (if any parse).
@@ -42,6 +42,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${siteUrl}/notes`,
+      lastModified: homeModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...notes.map((n) => ({
+      url: `${siteUrl}/notes/${n.slug}`,
+      lastModified: validDate(n.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...projects.map((p) => ({
       url: `${siteUrl}/projects/${p.id}`,
       lastModified: validDate(p.updated),

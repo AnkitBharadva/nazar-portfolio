@@ -33,6 +33,12 @@ export default function Masthead({
             Projects
           </Link>
           <Link
+            href="/notes"
+            className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
+          >
+            Notes
+          </Link>
+          <Link
             href="/#experience"
             className="hidden font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink sm:inline"
           >
@@ -84,6 +90,12 @@ export default function Masthead({
             className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
           >
             Projects
+          </Link>
+          <Link
+            href="/notes"
+            className="py-1 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
+          >
+            Notes
           </Link>
           <Link
             href="/#experience"

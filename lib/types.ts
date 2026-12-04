@@ -83,9 +83,34 @@ export interface Experience {
   description: string;
 }
 
+/** One Field Notes entry: a short first-person write-up of a single
+ * engineering decision — the problem, what was tried, what was learned.
+ * Content lives in data/notes.json; there is no admin editor for notes
+ * yet, so new entries are added by editing that file. Every number in a
+ * note must verify against the project repo, same rule as the projects. */
+export interface NoteSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface Note {
+  id: string;
+  /** URL segment under /notes/. */
+  slug: string;
+  title: string;
+  /** ISO date (YYYY-MM-DD) shown on the note and the index. */
+  date: string;
+  excerpt: string;
+  /** Project id this note belongs to, or null. The project's case study
+   * links back to the note when set. */
+  relatedProject: string | null;
+  sections: NoteSection[];
+}
+
 export interface SiteData {
   profile: Profile;
   projects: Project[];
   achievements: Achievement[];
   experience: Experience[];
+  notes: Note[];
 }

@@ -234,6 +234,24 @@ by default:
   the Resume buttons (hero + Connect) link straight to that file; the
   generated `/resume` page stays available regardless.
 
+## Field Notes
+
+Short first-person write-ups of single engineering decisions — the
+problem, what was tried, what was learned. The homepage band under the
+hero previews the newest note; the index lives at `/notes` and each
+note at `/notes/<slug>`. Content is `data/notes.json` (read through
+the same store as everything else, so GitHub mode serves it live); a
+note whose `relatedProject` names a project id gets a link block on
+that project's case study, and the note page links back. Notes have
+**no admin editor yet** — add or edit entries in the JSON directly.
+Same honesty rule as the projects: every number in a note must verify
+against the project repo (the first note's figures — 1,280-token cap,
+70/30 head–tail split, 6.4 GB peak, ROUGE-L 0.2310 → 0.2690 — are all
+from the LegalTrace-Finetuning README and its `evaluation/` files).
+The strip the notes band replaced explained the seal mechanic; that
+one-liner now sits in the Projects section header, and its sign-off
+("Built by the guy who ships.") moved to the footer.
+
 ## Scripts
 
 | Command         | What it does                              |
