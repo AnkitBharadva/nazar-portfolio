@@ -9,9 +9,10 @@ import NazarBattu from "./NazarBattu";
 
 /** Split the name into per-letter spans for the load reveal. Each word
     sits on its own line (the name is stacked, poster-style) and never
-    breaks mid-word. A real space still separates the words in the
-    markup, so the H1's text content stays "Ankit Bharadva". The H1
-    carries the full name as its aria-label and the word spans are
+    breaks mid-word; the last word — the surname — is set in italic,
+    like an editorial masthead. A real space still separates the words
+    in the markup, so the H1's text content stays "Ankit Bharadva". The
+    H1 carries the full name as its aria-label and the word spans are
     aria-hidden, so screen readers hear one name instead of thirteen
     letters. Letters stagger 40ms apart, continuing across the line
     break; the whole name is done in ~1s, then static. */
@@ -22,7 +23,10 @@ function NameLetters({ name }: { name: string }) {
     <>
       {words.map((word, wi) => (
         <Fragment key={wi}>
-          <span aria-hidden="true" className="name-word">
+          <span
+            aria-hidden="true"
+            className={wi === words.length - 1 && words.length > 1 ? "name-word italic" : "name-word"}
+          >
             {[...word].map((ch) => {
               const delay = index * 40;
               index += 1;
@@ -76,8 +80,18 @@ export default function Hero({
 
         {/* Text column — name, intro, interests, actions, stats. */}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-            01 — About{profile.location ? <> · {profile.location}</> : null}
+          {/* Dateline: the location with a diamond marker, in the theme's
+              gold — the hero is the cover, so it carries no section
+              number (numbering starts at 02 — The work below). Without
+              a location the old numbered kicker returns. */}
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold">
+            {profile.location ? (
+              <>
+                <span aria-hidden="true">◇</span> {profile.location}
+              </>
+            ) : (
+              "01 — About"
+            )}
           </p>
             {/* Mobile profile header: small portrait beside the name. On
                 desktop this is a plain block and the portrait is hidden —
@@ -101,14 +115,14 @@ export default function Hero({
               </div>
               <h1
                 aria-label={profile.name}
-                className="min-w-0 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl"
+                className="min-w-0 font-display text-5xl font-semibold leading-[0.95] sm:text-6xl lg:text-7xl xl:text-8xl"
               >
                 <NameLetters name={profile.name} />
               </h1>
             </div>
             {profile.tagline ? (
               <p
-                className="fade-up mt-5 font-display text-2xl font-medium leading-snug"
+                className="fade-up mt-6 font-sans text-xl font-bold leading-snug tracking-[-0.01em] sm:text-2xl"
                 style={{ animationDelay: "100ms" }}
               >
                 {profile.tagline}
@@ -150,23 +164,23 @@ export default function Hero({
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="border border-ink bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                className="px-1 py-2.5 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
               >
-                GitHub ↗
+                GitHub
               </a>
               {profile.resumeUrl ? (
                 <a
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="border border-ink bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="px-1 py-2.5 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
                 >
-                  Resume ↗
+                  Resume
                 </a>
               ) : (
                 <Link
                   href="/resume"
-                  className="border border-ink bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="px-1 py-2.5 text-sm font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
                 >
                   Resume
                 </Link>

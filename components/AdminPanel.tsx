@@ -158,7 +158,7 @@ function ProfileForm({
       <Field label="Tagline" hint="The line under the name in the hero.">
         <input className={inputCls} value={tagline} onChange={(e) => setTagline(e.target.value)} />
       </Field>
-      <Field label="Location" hint="Shown after “01 — About” in the hero kicker.">
+      <Field label="Location" hint="The hero's top line, with a diamond marker (e.g. Ahmedabad, India).">
         <input className={inputCls} value={location} onChange={(e) => setLocation(e.target.value)} />
       </Field>
       <Field label="Bio" hint="Keep it additive: do not restate the interest list.">

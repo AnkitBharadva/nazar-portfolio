@@ -9,13 +9,17 @@ const display = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
   // 700 is unused anywhere (no font-bold); 500/600 cover every display use.
+  // Italic is loaded for the hero name: the surname line is set in the
+  // true Fraunces italic, not a browser-synthesised oblique.
   weight: ["500", "600"],
+  style: ["normal", "italic"],
 });
 
 const sans = IBM_Plex_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  // 700 is the hero tagline's bold.
+  weight: ["400", "500", "600", "700"],
 });
 
 const mono = IBM_Plex_Mono({
