@@ -34,6 +34,18 @@ export async function PUT(req: NextRequest) {
     if (v === null) return badRequest("Invalid full name.");
     next.fullName = v;
   }
+  // Tagline and location are optional strings: clearing one stores ""
+  // and the hero simply omits it.
+  if (body.tagline !== undefined) {
+    const v = asOptionalString(body.tagline, 200);
+    if (v === undefined) return badRequest("Invalid tagline.");
+    next.tagline = v ?? "";
+  }
+  if (body.location !== undefined) {
+    const v = asOptionalString(body.location, 120);
+    if (v === undefined) return badRequest("Invalid location.");
+    next.location = v ?? "";
+  }
   if (body.bio !== undefined) {
     const v = asString(body.bio, 4000);
     if (v === null) return badRequest("Invalid bio.");

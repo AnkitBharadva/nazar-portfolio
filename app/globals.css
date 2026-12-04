@@ -179,7 +179,7 @@ body {
 /* Words stay together so the name never breaks mid-word; the space
    between words is a real text node in the H1. */
 .name-word {
-  display: inline-block;
+  display: block;
   white-space: nowrap;
 }
 

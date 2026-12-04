@@ -83,6 +83,8 @@ function ProfileForm({
 }) {
   const [name, setName] = useState(profile.name);
   const [fullName, setFullName] = useState(profile.fullName);
+  const [tagline, setTagline] = useState(profile.tagline ?? "");
+  const [location, setLocation] = useState(profile.location ?? "");
   const [bio, setBio] = useState(profile.bio);
   const [interests, setInterests] = useState(profile.interests.join(", "));
   const [github, setGithub] = useState(profile.github);
@@ -124,6 +126,8 @@ function ProfileForm({
       await api("/api/admin/profile", "PUT", {
         name,
         fullName,
+        tagline,
+        location,
         bio,
         interests: interests.split(",").map((s) => s.trim()).filter(Boolean),
         github,
@@ -150,6 +154,12 @@ function ProfileForm({
       </Field>
       <Field label="Full name">
         <input className={inputCls} value={fullName} onChange={(e) => setFullName(e.target.value)} />
+      </Field>
+      <Field label="Tagline" hint="The line under the name in the hero.">
+        <input className={inputCls} value={tagline} onChange={(e) => setTagline(e.target.value)} />
+      </Field>
+      <Field label="Location" hint="Shown after “01 — About” in the hero kicker.">
+        <input className={inputCls} value={location} onChange={(e) => setLocation(e.target.value)} />
       </Field>
       <Field label="Bio" hint="Keep it additive: do not restate the interest list.">
         <textarea className={inputCls} rows={4} value={bio} onChange={(e) => setBio(e.target.value)} />

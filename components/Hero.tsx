@@ -7,12 +7,14 @@ import type { Profile } from "@/lib/types";
 import EvilEye from "./EvilEye";
 import NazarBattu from "./NazarBattu";
 
-/** Split the name into per-letter spans for the load reveal. Words stay
-    together (inline-block, no wrap) with a real space between them, so
-    the name never breaks mid-word. The H1 carries the full name as its
-    aria-label and the word spans are aria-hidden, so screen readers
-    hear one name instead of thirteen letters. Letters stagger 40ms
-    apart; the whole name is done in ~1s, then static. */
+/** Split the name into per-letter spans for the load reveal. Each word
+    sits on its own line (the name is stacked, poster-style) and never
+    breaks mid-word. A real space still separates the words in the
+    markup, so the H1's text content stays "Ankit Bharadva". The H1
+    carries the full name as its aria-label and the word spans are
+    aria-hidden, so screen readers hear one name instead of thirteen
+    letters. Letters stagger 40ms apart, continuing across the line
+    break; the whole name is done in ~1s, then static. */
 function NameLetters({ name }: { name: string }) {
   let index = 0;
   const words = name.split(" ");
@@ -75,7 +77,7 @@ export default function Hero({
         {/* Text column — name, intro, interests, actions, stats. */}
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-            01 — About
+            01 — About{profile.location ? <> · {profile.location}</> : null}
           </p>
             {/* Mobile profile header: small portrait beside the name. On
                 desktop this is a plain block and the portrait is hidden —
@@ -104,16 +106,24 @@ export default function Hero({
                 <NameLetters name={profile.name} />
               </h1>
             </div>
+            {profile.tagline ? (
+              <p
+                className="fade-up mt-5 font-display text-2xl font-medium leading-snug"
+                style={{ animationDelay: "100ms" }}
+              >
+                {profile.tagline}
+              </p>
+            ) : null}
             <p
               className="fade-up mt-4 max-w-xl leading-relaxed text-ink-soft"
-              style={{ animationDelay: "100ms" }}
+              style={{ animationDelay: "220ms" }}
             >
               {profile.bio}
             </p>
 
             <ul
               className="fade-up mt-6 flex flex-wrap gap-2"
-              style={{ animationDelay: "250ms" }}
+              style={{ animationDelay: "340ms" }}
               aria-label="Interests"
             >
               {profile.interests.map((interest) => (
@@ -128,13 +138,13 @@ export default function Hero({
 
             <div
               className="fade-up mt-8 flex flex-wrap gap-3"
-              style={{ animationDelay: "400ms" }}
+              style={{ animationDelay: "460ms" }}
             >
               <a
                 href="#projects"
                 className="border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
               >
-                View projects
+                Explore my work
               </a>
               <a
                 href={profile.github}
@@ -175,7 +185,7 @@ export default function Hero({
             {/* At-a-glance stats — derived from the data, shown here only */}
             <dl
               className="fade-up mt-10 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4"
-              style={{ animationDelay: "550ms" }}
+              style={{ animationDelay: "580ms" }}
             >
               {stats.map((s) => (
                 <div key={s.label} className="bg-white px-4 py-3">

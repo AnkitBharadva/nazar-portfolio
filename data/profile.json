@@ -1,5 +1,5 @@
 {
-  "bio": "I design and build intelligent systems, from data pipelines and model development to inference optimisation and production-ready applications. My work focuses on applied machine learning, local LLM systems, computer vision and scalable Python infrastructure.",
+  "bio": "Applied machine learning, local LLMs, and computer vision. I work from data and model development through to the application people use.",
   "email": "ankithere69@gmail.com",
   "fullName": "Bharadva Ankit Nitinbhai",
   "github": "https://github.com/AnkitBharadva",
@@ -13,9 +13,11 @@
   ],
   "kaggle": "https://www.kaggle.com/ankitbharadva",
   "linkedin": "https://www.linkedin.com/in/ankit-bharadva/",
+  "location": "Ahmedabad, India",
   "name": "Ankit Bharadva",
   "phone": "+919925799480",
   "photo": "/ankit-photo-v2.jpg",
   "resumeName": null,
-  "resumeUrl": null
+  "resumeUrl": null,
+  "tagline": "I build ML systems for messy real-world data."
 }

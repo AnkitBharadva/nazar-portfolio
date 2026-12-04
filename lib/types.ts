@@ -41,6 +41,10 @@ export interface Project {
 export interface Profile {
   name: string;
   fullName: string;
+  /** Hero tagline under the name. Empty string hides it. */
+  tagline: string;
+  /** Where the user is based, shown in the hero kicker. Empty hides it. */
+  location: string;
   bio: string;
   interests: string[];
   github: string;
