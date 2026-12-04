@@ -242,9 +242,10 @@ hero previews the newest note; the index lives at `/notes` and each
 note at `/notes/<slug>`. Content is `data/notes.json` (read through
 the same store as everything else, so GitHub mode serves it live); a
 note whose `relatedProject` names a project id gets a link block on
-that project's case study, and the note page links back. Notes have
-**no admin editor yet** — add or edit entries in the JSON directly.
-Same honesty rule as the projects: every number in a note must verify
+that project's case study, and the note page links back. Notes are
+admin-editable like everything else: sign in and use the controls in
+the homepage band (add / edit / remove, sections included); saves go
+through `/api/admin/notes` and land in the same JSON. Same honesty rule as the projects: every number in a note must verify
 against the project repo (the first note's figures — 1,280-token cap,
 70/30 head–tail split, 6.4 GB peak, ROUGE-L 0.2310 → 0.2690 — are all
 from the LegalTrace-Finetuning README and its `evaluation/` files).

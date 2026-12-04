@@ -1,4 +1,4 @@
-import type { Note } from "./types";
+import type { Note, NoteSection } from "./types";
 
 /** Field Notes helpers: ordering and date display, shared by the
  * homepage preview strip, the /notes index and the note pages. */
@@ -23,4 +23,57 @@ export function formatNoteDate(iso: string): string {
   const monthName = MONTHS[Number(month) - 1];
   if (!monthName) return iso;
   return `${Number(day)} ${monthName} ${year}`;
+}
+
+/** URL slug from a note title: lowercase, words joined by hyphens. */
+export function slugifyNoteTitle(title: string): string {
+  return (
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 80) || "note"
+  );
+}
+
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** A stored slug must be a single URL-safe segment. */
+export function isValidNoteSlug(slug: string): boolean {
+  return slug.length <= 80 && SLUG_RE.test(slug);
+}
+
+/** Strict YYYY-MM-DD that names a real calendar date. */
+export function isValidNoteDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+/**
+ * Validate an untrusted sections payload from the admin API: an array
+ * of 1–12 sections, each with a short heading and 1–10 non-empty
+ * paragraphs. Returns the cleaned sections, or null when invalid.
+ */
+export function parseNoteSections(value: unknown): NoteSection[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 12) return null;
+  const sections: NoteSection[] = [];
+  for (const raw of value) {
+    if (typeof raw !== "object" || raw === null) return null;
+    const record = raw as Record<string, unknown>;
+    const heading = typeof record.heading === "string" ? record.heading.trim() : "";
+    if (!heading || heading.length > 120) return null;
+    if (!Array.isArray(record.paragraphs) || record.paragraphs.length === 0 || record.paragraphs.length > 10) {
+      return null;
+    }
+    const paragraphs: string[] = [];
+    for (const p of record.paragraphs) {
+      if (typeof p !== "string") return null;
+      const text = p.trim();
+      if (!text || text.length > 4000) return null;
+      paragraphs.push(text);
+    }
+    sections.push({ heading, paragraphs });
+  }
+  return sections;
 }

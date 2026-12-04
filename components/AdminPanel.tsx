@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { Achievement, Experience, Profile, Project, ProjectMetric } from "@/lib/types";
+import type { Achievement, Experience, Note, Profile, Project, ProjectMetric } from "@/lib/types";
 
 export type AdminPanelState =
   | { kind: "profile" }
   | { kind: "project"; project: Project | null }
   | { kind: "achievement"; achievement: Achievement | null }
-  | { kind: "experience"; experience: Experience | null };
+  | { kind: "experience"; experience: Experience | null }
+  | { kind: "note"; note: Note | null };
 
 const METRIC_SOURCES: ProjectMetric["source"][] = [
   "per README",
@@ -651,17 +652,189 @@ function ExperienceForm({
   );
 }
 
+/* ---------------- Note form ---------------- */
+
+function NoteForm({
+  note,
+  projects,
+  onSaved,
+}: {
+  note: Note | null;
+  projects: Project[];
+  onSaved: () => void;
+}) {
+  const [title, setTitle] = useState(note?.title ?? "");
+  const [slug, setSlug] = useState(note?.slug ?? "");
+  const [date, setDate] = useState(
+    note?.date ?? new Date().toLocaleDateString("en-CA"),
+  );
+  const [excerpt, setExcerpt] = useState(note?.excerpt ?? "");
+  const [relatedProject, setRelatedProject] = useState(note?.relatedProject ?? "");
+  // Section bodies are edited as one textarea each; a blank line in the
+  // textarea is the paragraph break, matching how the note renders.
+  const [sections, setSections] = useState<{ heading: string; body: string }[]>(
+    note?.sections.map((s) => ({
+      heading: s.heading,
+      body: s.paragraphs.join("\n\n"),
+    })) ?? [{ heading: "The problem", body: "" }],
+  );
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const updateSection = (i: number, patch: Partial<{ heading: string; body: string }>) =>
+    setSections((prev) => prev.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+
+  const save = async () => {
+    setSaving(true);
+    setError(null);
+    try {
+      const body: Record<string, unknown> = {
+        title,
+        date,
+        excerpt,
+        relatedProject: relatedProject || null,
+        sections: sections.map((s) => ({
+          heading: s.heading,
+          paragraphs: s.body
+            .split(/\n\s*\n/)
+            .map((p) => p.trim())
+            .filter(Boolean),
+        })),
+      };
+      // An empty slug means "auto-generate from the title" on create,
+      // and "keep the current URL" on edit (the key is omitted).
+      if (slug.trim()) body.slug = slug.trim();
+      if (note) {
+        await api(`/api/admin/notes/${note.id}`, "PATCH", body);
+      } else {
+        await api("/api/admin/notes", "POST", body);
+      }
+      onSaved();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not save.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Field label="Title">
+        <input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} />
+      </Field>
+      <Field
+        label="URL slug"
+        hint={
+          note
+            ? "Changing this changes the note's URL — old links to it will break."
+            : "Leave empty to generate it from the title."
+        }
+      >
+        <input
+          className={inputCls}
+          value={slug}
+          onChange={(e) => setSlug(e.target.value)}
+          placeholder="e.g. legaltrace-1280-tokens"
+        />
+      </Field>
+      <Field label="Date">
+        <input
+          type="date"
+          className={inputCls}
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+        />
+      </Field>
+      <Field label="Excerpt (shown on the homepage band and the index)">
+        <textarea
+          className={inputCls}
+          rows={3}
+          value={excerpt}
+          onChange={(e) => setExcerpt(e.target.value)}
+        />
+      </Field>
+      <Field label="Related project (its case study links to this note)">
+        <select
+          className={inputCls}
+          value={relatedProject}
+          onChange={(e) => setRelatedProject(e.target.value)}
+        >
+          <option value="">None</option>
+          {projects.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+      </Field>
+
+      {sections.map((section, i) => (
+        <fieldset key={i} className="border border-hairline px-3 pb-3 pt-1">
+          <legend className="px-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            Section {i + 1}
+          </legend>
+          <div className="flex flex-col gap-3">
+            <Field label="Heading">
+              <input
+                className={inputCls}
+                value={section.heading}
+                onChange={(e) => updateSection(i, { heading: e.target.value })}
+              />
+            </Field>
+            <Field label="Text" hint="A blank line starts a new paragraph.">
+              <textarea
+                className={inputCls}
+                rows={6}
+                value={section.body}
+                onChange={(e) => updateSection(i, { body: e.target.value })}
+              />
+            </Field>
+            {sections.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setSections((prev) => prev.filter((_, j) => j !== i))}
+                className="self-start font-mono text-[11px] uppercase tracking-widest text-red-800 underline underline-offset-2"
+              >
+                Remove section
+              </button>
+            )}
+          </div>
+        </fieldset>
+      ))}
+      <button
+        type="button"
+        onClick={() => setSections((prev) => [...prev, { heading: "", body: "" }])}
+        className="self-start border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-widest"
+      >
+        + Add section
+      </button>
+
+      {error && <p className="text-sm text-red-800">{error}</p>}
+      <button
+        type="button"
+        onClick={save}
+        disabled={saving}
+        className="border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-60"
+      >
+        {saving ? "Saving…" : note ? "Save note" : "Add note"}
+      </button>
+    </div>
+  );
+}
+
 /* ---------------- Panel shell ---------------- */
 
 export default function AdminPanel({
   panel,
   profile,
+  projects,
   storage,
   onClose,
   onSaved,
 }: {
   panel: AdminPanelState;
   profile: Profile;
+  projects: Project[];
   storage: "file" | "github";
   onClose: () => void;
   onSaved: () => void;
@@ -677,9 +850,13 @@ export default function AdminPanel({
           ? panel.achievement
             ? `Edit achievement — ${panel.achievement.event}`
             : "Add achievement"
-          : panel.experience
-            ? `Edit experience — ${panel.experience.company}`
-            : "Add experience";
+          : panel.kind === "note"
+            ? panel.note
+              ? `Edit note — ${panel.note.title}`
+              : "Add note"
+            : panel.experience
+              ? `Edit experience — ${panel.experience.company}`
+              : "Add experience";
 
   const key =
     panel.kind === "profile"
@@ -688,7 +865,9 @@ export default function AdminPanel({
         ? `project-${panel.project?.id ?? "new"}`
         : panel.kind === "achievement"
           ? `achievement-${panel.achievement?.id ?? "new"}`
-          : `experience-${panel.experience?.id ?? "new"}`;
+          : panel.kind === "note"
+            ? `note-${panel.note?.id ?? "new"}`
+            : `experience-${panel.experience?.id ?? "new"}`;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={title}>
@@ -725,6 +904,9 @@ export default function AdminPanel({
           )}
           {panel.kind === "experience" && (
             <ExperienceForm experience={panel.experience} onSaved={onSaved} />
+          )}
+          {panel.kind === "note" && (
+            <NoteForm note={panel.note} projects={projects} onSaved={onSaved} />
           )}
         </div>
       </div>

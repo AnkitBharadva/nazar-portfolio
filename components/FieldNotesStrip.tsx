@@ -13,9 +13,42 @@ import { sortNotes } from "@/lib/notes";
  * Renders nothing when there are no notes, so an empty notes file
  * never leaves a hollow band on the page.
  */
-export default function FieldNotesStrip({ notes }: { notes: Note[] }) {
-  const latest = sortNotes(notes)[0];
-  if (!latest) return null;
+export default function FieldNotesStrip({
+  notes,
+  admin = false,
+  onAddNote,
+  onEditNote,
+  onRemoveNote,
+}: {
+  notes: Note[];
+  admin?: boolean;
+  onAddNote?: () => void;
+  onEditNote?: (note: Note) => void;
+  onRemoveNote?: (note: Note) => void;
+}) {
+  const ordered = sortNotes(notes);
+  const latest = ordered[0];
+  // With no notes the band disappears for visitors — but the admin
+  // still needs a way in, so they get a slim placeholder band instead.
+  if (!latest) {
+    if (!admin || !onAddNote) return null;
+    return (
+      <section aria-label="Field Notes" className="bg-veil text-white">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-5 py-6 sm:px-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/60">
+            Field Notes — no notes yet
+          </p>
+          <button
+            type="button"
+            onClick={onAddNote}
+            className="border border-white/35 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-white hover:bg-white/10"
+          >
+            + Add note
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section aria-label="Field Notes" className="bg-veil text-white">
@@ -47,6 +80,45 @@ export default function FieldNotesStrip({ notes }: { notes: Note[] }) {
               All field notes
             </Link>
           </p>
+
+          {/* Admin only: notes are managed from here, like every other
+              section is managed from its place on the homepage. */}
+          {admin && onAddNote && onEditNote && onRemoveNote && (
+            <div className="mt-6 border-t border-white/15 pt-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">
+                Admin — field notes
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onAddNote}
+                  className="border border-white/35 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-white hover:bg-white/10"
+                >
+                  + Add note
+                </button>
+                {ordered.map((note) => (
+                  <span key={note.id} className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onEditNote(note)}
+                      className="max-w-56 truncate border border-white/35 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-white hover:bg-white/10"
+                      title={`Edit — ${note.title}`}
+                    >
+                      Edit: {note.title}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onRemoveNote(note)}
+                      aria-label={`Remove note — ${note.title}`}
+                      className="border border-white/35 px-2 py-1.5 font-mono text-xs text-white hover:bg-white/10"
+                    >
+                      ✕
+                    </button>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

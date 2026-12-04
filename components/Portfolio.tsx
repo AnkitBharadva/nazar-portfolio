@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import type { Achievement, Experience, Project, SiteData } from "@/lib/types";
+import type { Achievement, Experience, Note, Project, SiteData } from "@/lib/types";
 import {
   getUnlockedServerSnapshot,
   getUnlockedSnapshot,
@@ -140,6 +140,12 @@ export default function Portfolio({
     refreshData();
   };
 
+  const removeNote = async (note: Note) => {
+    if (!window.confirm(`Remove the note “${note.title}”?`)) return;
+    await fetch(`/api/admin/notes/${note.id}`, { method: "DELETE" });
+    refreshData();
+  };
+
   const onSaved = useCallback(() => {
     setPanel(null);
     refreshData();
@@ -160,7 +166,13 @@ export default function Portfolio({
           admin={admin}
           onEditProfile={() => setPanel({ kind: "profile" })}
         />
-        <FieldNotesStrip notes={data.notes} />
+        <FieldNotesStrip
+          notes={data.notes}
+          admin={admin}
+          onAddNote={() => setPanel({ kind: "note", note: null })}
+          onEditNote={(n) => setPanel({ kind: "note", note: n })}
+          onRemoveNote={removeNote}
+        />
         <ProjectsSection
           projects={data.projects}
           unlocked={unlocked}
@@ -247,6 +259,7 @@ export default function Portfolio({
         <AdminPanel
           panel={panel}
           profile={data.profile}
+          projects={data.projects}
           storage={storage}
           onClose={() => setPanel(null)}
           onSaved={onSaved}

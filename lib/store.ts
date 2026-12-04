@@ -113,6 +113,10 @@ export async function saveExperience(experience: Experience[]): Promise<void> {
   await writeJson("experience", experience);
 }
 
+export async function saveNotes(notes: Note[]): Promise<void> {
+  await writeJson("notes", notes);
+}
+
 const ALLOWED_UPLOAD_TYPES = new Set([
   "image/jpeg",
   "image/png",
