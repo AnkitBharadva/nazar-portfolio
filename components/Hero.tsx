@@ -2,9 +2,8 @@
 
 import { Fragment } from "react";
 import Link from "next/link";
-import SiteImage from "./SiteImage";
 import type { Profile } from "@/lib/types";
-import EvilEye from "./EvilEye";
+import MojDemo from "./MojDemo";
 import NazarBattu from "./NazarBattu";
 
 /** Split the name into per-letter spans for the load reveal. Each word
@@ -67,8 +66,8 @@ export default function Hero({
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[auto_minmax(0,5fr)_minmax(0,4fr)] lg:gap-14">
         {/* Battu rail, leftmost: the battu hangs from a short rod at the
             page's left edge, with the name and intro in the middle column
-            and the photo on the right. The rail is desktop-only; on
-            mobile the hero is just the thumb + name. */}
+            and the Moj demo panel on the right. The rail is desktop-only;
+            on mobile the hero is the text, then the panel below it. */}
         <div className="relative hidden lg:block" aria-hidden="true">
           <div className="h-px w-32 bg-ink" />
           <div className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2">
@@ -93,26 +92,7 @@ export default function Hero({
               "01 — About"
             )}
           </p>
-            {/* Mobile profile header: small portrait beside the name. On
-                desktop this is a plain block and the portrait is hidden —
-                the large framed photo column carries the portrait there. */}
-            <div className="mt-3 flex items-center gap-4 lg:block">
-              <div className="relative shrink-0 border border-hairline bg-white p-1 lg:hidden">
-                <div className="overflow-hidden">
-                  <SiteImage
-                    preset="thumb"
-                    src={profile.photo}
-                    alt={`Portrait of ${profile.name}`}
-                    width={128}
-                    height={160}
-                    className="photo-drift aspect-[4/5] w-24 object-cover sm:w-32"
-                    priority
-                  />
-                </div>
-                <div className="absolute -bottom-2 -right-2">
-                  <EvilEye size={28} glow />
-                </div>
-              </div>
+            <div className="mt-3">
               <h1
                 aria-label={profile.name}
                 className="min-w-0 font-display text-5xl font-semibold leading-[0.95] sm:text-6xl lg:text-7xl xl:text-8xl"
@@ -212,24 +192,12 @@ export default function Hero({
             </dl>
         </div>
 
-        {/* Photo column — desktop only, clean frame, no hanging battu.
-            On mobile the small portrait beside the name carries the photo. */}
-        <div className="mx-auto hidden w-full max-w-sm lg:mx-0 lg:block lg:justify-self-end">
-          <div className="relative border border-hairline bg-white p-2">
-            <div className="overflow-hidden">
-              <SiteImage
-                preset="hero"
-                src={profile.photo}
-                alt={`Portrait of ${profile.name}`}
-                width={768}
-                height={1024}
-                className="photo-drift aspect-[3/4] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-4 -right-2">
-              <EvilEye size={44} glow />
-            </div>
-          </div>
+        {/* Demo column — the Try Moj panel stands where the portrait
+            used to be; the portrait was removed entirely at Ankit's
+            request (Dec 2026). On mobile the panel stacks below the
+            intro text. */}
+        <div className="w-full lg:justify-self-end">
+          <MojDemo />
         </div>
       </div>
     </section>

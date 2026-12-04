@@ -124,24 +124,6 @@ body {
   animation: chilli-sway 4.2s ease-in-out infinite;
 }
 
-/* Hero photo: a very slow drift (scale 1 → 1.045 over 26s, alternating)
-   so the portrait feels alive without ever looking like a slideshow.
-   The image sits inside an overflow-hidden wrapper, so the zoom never
-   spills past the frame. */
-@keyframes photo-drift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.045);
-  }
-}
-
-.photo-drift {
-  animation: photo-drift 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
 /* The whole battu also bobs gently up and down (±4px over 6s) on its
    own wrapper, so it never conflicts with the battu-hang rotate
    transform or the rail's horizontal centring. The rod stays fixed —
@@ -197,7 +179,6 @@ body {
   .battu-hang,
   .battu-bob,
   .chilli-sway,
-  .photo-drift,
   .eye-glow {
     animation: none;
   }
