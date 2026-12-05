@@ -74,8 +74,12 @@ export default function Achievements({
                   </div>
                 </div>
 
-                {/* Certificate — honest empty state until the admin uploads one */}
-                <div className="border-t border-hairline px-5 py-4">
+                {/* Certificate — pinned to the card's foot so the frames
+                    line up across the row, whatever the text above them
+                    runs to. Documents are never cropped: a fixed-height
+                    mat with object-contain keeps a landscape certificate
+                    and a portrait poster the same height, fully visible. */}
+                <div className="mt-auto border-t border-hairline px-5 py-4">
                   {a.certificateUrl ? (
                     isPdf(a.certificateUrl) ? (
                       <a
@@ -87,14 +91,14 @@ export default function Achievements({
                         View certificate (PDF) ↗
                       </a>
                     ) : (
-                      <a href={a.certificateUrl} target="_blank" rel="noreferrer">
+                      <a href={a.certificateUrl} target="_blank" rel="noreferrer" className="block">
                         <SiteImage
                           preset="certificate"
                           src={a.certificateUrl}
                           alt={`Certificate for ${a.title}, ${a.event} ${a.year}`}
                           width={800}
                           height={560}
-                          className="w-full border border-hairline object-cover"
+                          className="h-72 w-full border border-hairline bg-paper-deep object-contain p-2"
                         />
                       </a>
                     )
