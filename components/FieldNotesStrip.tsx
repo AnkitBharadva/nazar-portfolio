@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Note } from "@/lib/types";
-import { noteCategory, sortNotes } from "@/lib/notes";
+import { sortNotes } from "@/lib/notes";
+import NoteCard from "./NoteCard";
 
 /**
  * The Field Notes section — it sits after the Experience section. The
@@ -8,15 +9,14 @@ import { noteCategory, sortNotes } from "@/lib/notes";
  * it was built that way.
  *
  * The design is Ankit's reference (Dec 5): a big Fraunces "Field Notes."
- * in the accent green with a brick-rust full stop, an "All notes" link
- * at the right, and the latest note as a beige card with a rust left
- * border — rust mono kicker (the note's topic), the title in green
- * Fraunces as the link, and the excerpt as a two-line dek. The rust and
- * beige are tokens (--color-rust, --color-note) sampled from that
- * reference. (The lemon-chilli that used to sit in this band went with
- * the old design; the seal mechanic is explained in the Projects
- * header, and the "Built by the guy who ships." sign-off lives in the
- * footer.)
+ * in ink (like the other section headings) with a brick-rust full stop,
+ * an "All notes" link at the right — and the notes themselves as a
+ * board of sticky notes (see NoteCard): pastel tints from the site's
+ * palette, slight rotations, tape strips. The board shows the three
+ * newest; everything lives at /notes. The rust and beige are tokens
+ * (--color-rust, --color-note) sampled from that reference. (The seal
+ * mechanic is explained in the Projects header, and the "Built by the
+ * guy who ships." sign-off lives in the footer.)
  *
  * Renders nothing for visitors when there are no notes; the admin
  * still gets a slim block with the Add button, so the way back in
@@ -72,61 +72,51 @@ export default function FieldNotesStrip({
         </Link>
       </div>
 
-      <div className="mt-8 border-l-4 border-rust bg-note px-6 py-7 sm:px-9 sm:py-9">
-        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-rust">
-          {noteCategory(latest)}
-        </p>
-        <h3 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.08] text-accent sm:text-5xl">
-          <Link
-            href={`/notes/${latest.slug}`}
-            className="underline decoration-1 underline-offset-[6px] hover:text-accent-deep"
-          >
-            {latest.title}
-          </Link>
-        </h3>
-        <p className="mt-3 line-clamp-2 max-w-2xl leading-relaxed text-ink-soft">
-          {latest.excerpt}
-        </p>
-
-        {/* Admin only: notes are managed from here, like every other
-            section is managed from its place on the homepage. */}
-        {admin && onAddNote && onEditNote && onRemoveNote && (
-          <div className="mt-6 border-t border-hairline pt-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-              Admin — field notes
-            </p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={onAddNote}
-                className="border border-hairline bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
-              >
-                + Add note
-              </button>
-              {ordered.map((note) => (
-                <span key={note.id} className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => onEditNote(note)}
-                    className="max-w-56 truncate border border-hairline bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
-                    title={`Edit — ${note.title}`}
-                  >
-                    Edit: {note.title}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onRemoveNote(note)}
-                    aria-label={`Remove note — ${note.title}`}
-                    className="border border-hairline bg-white px-2 py-1.5 font-mono text-xs text-ink-soft hover:text-ink"
-                  >
-                    ✕
-                  </button>
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
+      {/* The board: the three newest notes as sticky notes. */}
+      <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {ordered.slice(0, 3).map((note, i) => (
+          <NoteCard key={note.id} note={note} index={i} />
+        ))}
       </div>
+
+      {/* Admin only: notes are managed from here, like every other
+          section is managed from its place on the homepage. */}
+      {admin && onAddNote && onEditNote && onRemoveNote && (
+        <div className="mt-10 border border-hairline bg-paper-deep px-5 py-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+            Admin — field notes
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onAddNote}
+              className="border border-hairline bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
+            >
+              + Add note
+            </button>
+            {ordered.map((note) => (
+              <span key={note.id} className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => onEditNote(note)}
+                  className="max-w-56 truncate border border-hairline bg-white px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-ink"
+                  title={`Edit — ${note.title}`}
+                >
+                  Edit: {note.title}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRemoveNote(note)}
+                  aria-label={`Remove note — ${note.title}`}
+                  className="border border-hairline bg-white px-2 py-1.5 font-mono text-xs text-ink-soft hover:text-ink"
+                >
+                  ✕
+                </button>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

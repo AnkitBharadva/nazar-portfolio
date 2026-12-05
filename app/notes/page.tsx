@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteData } from "@/lib/store";
-import { formatNoteDate, noteCategory, sortNotes } from "@/lib/notes";
+import { sortNotes } from "@/lib/notes";
+import NoteCard from "@/components/NoteCard";
 
 export const dynamic = "force-dynamic";
 
@@ -59,35 +60,9 @@ export default async function NotesIndex() {
       {ordered.length === 0 ? (
         <p className="mt-10 text-ink-soft">No notes yet.</p>
       ) : (
-        <div className="mt-10 flex flex-col gap-5">
+        <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2">
           {ordered.map((note, i) => (
-            <article
-              key={note.id}
-              className="border-l-4 border-rust bg-note px-6 py-7 sm:px-8"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-rust">
-                {noteCategory(note)}
-                <span className="text-muted">
-                  {"  "}·{"  "}
-                  {formatNoteDate(note.date)}
-                </span>
-              </p>
-              <h2
-                className={`mt-3 font-display font-semibold leading-[1.08] text-accent ${
-                  i === 0 ? "text-4xl sm:text-5xl" : "text-3xl"
-                }`}
-              >
-                <Link
-                  href={`/notes/${note.slug}`}
-                  className="underline decoration-1 underline-offset-[6px] hover:text-accent-deep"
-                >
-                  {note.title}
-                </Link>
-              </h2>
-              <p className="mt-3 line-clamp-2 leading-relaxed text-ink-soft">
-                {note.excerpt}
-              </p>
-            </article>
+            <NoteCard key={note.id} note={note} index={i} />
           ))}
         </div>
       )}
