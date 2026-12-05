@@ -10,9 +10,9 @@ import NoteCard from "./NoteCard";
  *
  * The design is Ankit's reference (Dec 5): a big Fraunces "Field Notes."
  * in ink (like the other section headings) with a brick-rust full stop,
- * an "All notes" link at the right — and the notes themselves as a
- * board of sticky notes (see NoteCard): pastel tints from the site's
- * palette, slight rotations, tape strips. The board shows the three
+ * an "All notes" link at the right — and the notes themselves as flat
+ * beige cards with a rust left border (see NoteCard), the card from
+ * that reference multiplied into a grid. The section shows the three
  * newest; everything lives at /notes. The rust and beige are tokens
  * (--color-rust, --color-note) sampled from that reference. (The seal
  * mechanic is explained in the Projects header, and the "Built by the
@@ -72,10 +72,10 @@ export default function FieldNotesStrip({
         </Link>
       </div>
 
-      {/* The board: the three newest notes as sticky notes. */}
-      <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {ordered.slice(0, 3).map((note, i) => (
-          <NoteCard key={note.id} note={note} index={i} />
+      {/* The grid: the three newest notes as flat cards. */}
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {ordered.slice(0, 3).map((note) => (
+          <NoteCard key={note.id} note={note} />
         ))}
       </div>
 

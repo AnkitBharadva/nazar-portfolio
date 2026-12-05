@@ -60,9 +60,9 @@ export default async function NotesIndex() {
       {ordered.length === 0 ? (
         <p className="mt-10 text-ink-soft">No notes yet.</p>
       ) : (
-        <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2">
-          {ordered.map((note, i) => (
-            <NoteCard key={note.id} note={note} index={i} />
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {ordered.map((note) => (
+            <NoteCard key={note.id} note={note} />
           ))}
         </div>
       )}
