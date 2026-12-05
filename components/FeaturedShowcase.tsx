@@ -76,9 +76,16 @@ export default function FeaturedShowcase({
       const wrap = wrapRef.current;
       const stage = stageRef.current;
       if (!wrap || !stage) return;
-      const total = wrap.offsetHeight - stage.offsetHeight;
       const rect = wrap.getBoundingClientRect();
-      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      // The stage pins at its sticky top offset (the masthead height),
+      // not at the viewport top — progress must be measured from the
+      // moment it pins, or the last panel is still sliding in when the
+      // stage lets go. The final 40svh of travel is dwell: the last
+      // panel rests fully on stage before the page scrolls on.
+      const topOffset = parseFloat(getComputedStyle(stage).top) || 0;
+      const travel = wrap.offsetHeight - stage.offsetHeight;
+      const effective = Math.max(1, travel - window.innerHeight * 0.4);
+      const p = Math.min(1, Math.max(0, (topOffset - rect.top) / effective));
       const s = p * (n - 1);
       panelRefs.current.forEach((panel, i) => {
         if (!panel) return;
@@ -249,7 +256,7 @@ export default function FeaturedShowcase({
     <div
       ref={wrapRef}
       className="relative"
-      style={{ height: `calc(${n} * 100svh)` }}
+      style={{ height: `calc(${n} * 100svh + 40svh)` }}
     >
       {/* The stage pins below the sticky masthead (two rows on phones,
           one from sm up — the same heights the anchor scroll-margin
