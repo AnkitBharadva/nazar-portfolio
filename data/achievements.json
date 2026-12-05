@@ -9,9 +9,9 @@
     "year": 2025
   },
   {
-    "certificateName": null,
-    "certificateUrl": null,
-    "description": "",
+    "certificateName": "WhatsApp Image 2026-12-05 at 4.28.21 PM.jpeg",
+    "certificateUrl": "/api/uploads/mxaawn31-whatsapp-image-2026-12-05-at-4.28.21-pm.jpeg",
+    "description": "Built a real-time PPE compliance monitoring system using the YOLOv8 object detection model to automatically detect safety helmets and reflective vests.",
     "event": "SSIP Vikas Saptah Hackathon",
     "id": "ssip-2025",
     "title": "2nd Winner",
