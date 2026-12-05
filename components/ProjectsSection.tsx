@@ -142,8 +142,8 @@ export default function ProjectsSection({
             </p>
           </div>
           {/* One project on the stage at a time: scrolling slides the
-              showcase rightward through all four, then the page
-              continues into the collection. */}
+              showcase through all four (next project in from the
+              right), then the page continues into the collection. */}
           <FeaturedShowcase
             projects={featured}
             indexOf={indexOf}

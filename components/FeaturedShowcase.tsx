@@ -16,8 +16,8 @@ function formatDate(iso: string): string {
 /**
  * The featured showcase: one project on the stage at a time. The section
  * is several viewports tall with a sticky stage; as the visitor scrolls,
- * the panels glide rightward — the current project exits right, the next
- * enters from the left — until all four have shown, then the page
+ * the panels travel left to right — the current project exits left, the
+ * next enters from the right — until all four have shown, then the page
  * scrolls on into the collection as normal.
  *
  * Transforms are written straight to the DOM from a rAF-throttled scroll
@@ -82,7 +82,7 @@ export default function FeaturedShowcase({
       const s = p * (n - 1);
       panelRefs.current.forEach((panel, i) => {
         if (!panel) return;
-        panel.style.transform = `translate3d(${(s - i) * 100}%, 0, 0)`;
+        panel.style.transform = `translate3d(${(i - s) * 100}%, 0, 0)`;
         panel.style.visibility = Math.abs(s - i) < 1.02 ? "visible" : "hidden";
       });
       if (fillRef.current) {
@@ -120,11 +120,14 @@ export default function FeaturedShowcase({
       {/* Ghost numeral — the panel's place in the showcase. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 select-none font-display text-[11rem] font-semibold leading-none text-hairline/70 sm:block lg:text-[15rem]"
+        className="pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 select-none font-display text-[9rem] font-semibold leading-none text-hairline/50 sm:block lg:text-[12rem]"
       >
         {String(i + 1).padStart(2, "0")}
       </span>
-      <div className="relative">
+      {/* The content column scrolls internally on short screens (with
+          the scrollbar hidden) instead of ever clipping against the
+          panel's borders. */}
+      <div className="relative max-h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
           <span>
             Featured {i + 1} of {n} — Project Nº {(indexOf.get(p.id) ?? 0) + 1}
@@ -134,22 +137,22 @@ export default function FeaturedShowcase({
           </span>
         </div>
 
-        <h3 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.02] sm:text-5xl lg:text-6xl">
+        <h3 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.02] sm:text-5xl xl:text-6xl">
           {p.displayTitle}
         </h3>
         <p className="mt-3 max-w-2xl text-base text-ink-soft sm:text-lg">
           {p.tagline}
         </p>
-        <p className="mt-4 hidden max-w-2xl leading-relaxed text-ink-soft min-[420px]:block">
+        <p className="mt-4 line-clamp-4 max-w-2xl leading-relaxed text-ink-soft">
           {p.description}
         </p>
 
         {p.metrics.length > 0 && (
-          <dl className="mt-6 max-w-2xl border-t border-hairline">
+          <dl className="mt-5 max-w-2xl border-t border-hairline">
             {p.metrics.map((m) => (
               <div
                 key={m.label}
-                className="flex items-baseline justify-between gap-3 border-b border-hairline py-2"
+                className="flex items-baseline justify-between gap-3 border-b border-hairline py-1.5"
               >
                 <dt className="min-w-0 text-xs text-muted">{m.label}</dt>
                 <dd className="text-right font-mono text-sm font-semibold">
@@ -253,7 +256,7 @@ export default function FeaturedShowcase({
         ref={stageRef}
         className="sticky top-28 flex h-[calc(100svh-7rem)] flex-col justify-center overflow-hidden sm:top-[4.5rem] sm:h-[calc(100svh-4.5rem)]"
       >
-        <div className="relative h-full max-h-[760px] w-full">
+        <div className="relative h-full max-h-[820px] w-full">
           {projects.map((p, i) => (
             <article
               key={p.id}
@@ -262,7 +265,7 @@ export default function FeaturedShowcase({
               }}
               aria-hidden={active !== i}
               style={{
-                transform: `translate3d(${i === 0 ? 0 : -100}%, 0, 0)`,
+                transform: `translate3d(${i === 0 ? 0 : 100}%, 0, 0)`,
                 visibility: i === 0 ? "visible" : "hidden",
                 pointerEvents: active === i ? "auto" : "none",
               }}
