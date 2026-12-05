@@ -2,7 +2,7 @@
   {
     "certificateName": "WhatsApp Image 2026-12-05 at 4.28.22 PM.jpeg",
     "certificateUrl": "/api/uploads/mxaaw3no-whatsapp-image-2026-12-05-at-4.28.22-pm.jpeg",
-    "description": "",
+    "description": "Developed a fully offline multimodal RAG system for semantic search and querying across documents, PDFs, images, and voice recordings using a local LLM.",
     "event": "Smart India Hackathon",
     "id": "sih-2025",
     "title": "Finalist",
