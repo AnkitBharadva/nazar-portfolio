@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Project } from "@/lib/types";
 import { isCollection, isFeatured } from "@/lib/tiers";
 import ProjectCard from "./ProjectCard";
+import FeaturedShowcase from "./FeaturedShowcase";
 import EvilEye from "./EvilEye";
 
 export type ProjectFilter = "all" | "originals" | "forks" | "live" | "sealed";
@@ -140,21 +141,16 @@ export default function ProjectsSection({
               On show — no nazar here
             </p>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {featured.map((p) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                index={indexOf.get(p.id) ?? 0}
-                unlocked={unlocked.has(p.id)}
-                alwaysUnsealed
-                onUnlock={onUnlock}
-                admin={admin}
-                onEdit={onEditProject}
-                onRemove={onRemoveProject}
-              />
-            ))}
-          </div>
+          {/* One project on the stage at a time: scrolling slides the
+              showcase rightward through all four, then the page
+              continues into the collection. */}
+          <FeaturedShowcase
+            projects={featured}
+            indexOf={indexOf}
+            admin={admin}
+            onEditProject={onEditProject}
+            onRemoveProject={onRemoveProject}
+          />
         </div>
       )}
 
