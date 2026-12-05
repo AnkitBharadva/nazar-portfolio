@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import SiteImage from "./SiteImage";
 import type { Achievement } from "@/lib/types";
 
@@ -20,6 +21,18 @@ export default function Achievements({
   onEdit: (achievement: Achievement) => void;
   onRemove: (achievement: Achievement) => void;
 }) {
+  // Certificates stay hidden until a visitor asks for one: the grid
+  // reads as clean text cards, and a click unfolds that card's
+  // certificate in place (clicking the image itself opens the original).
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
   return (
     <section
       id="achievements"
@@ -74,11 +87,12 @@ export default function Achievements({
                   </div>
                 </div>
 
-                {/* Certificate — pinned to the card's foot so the frames
-                    line up across the row, whatever the text above them
-                    runs to. Documents are never cropped: a fixed-height
-                    mat with object-contain keeps a landscape certificate
-                    and a portrait poster the same height, fully visible. */}
+                {/* Certificate — hidden until asked for (see the state
+                    above). The bar is pinned to the card's foot so the
+                    toggles line up across the row. When open, the
+                    document sits in a fixed-height mat, never cropped:
+                    object-contain keeps a landscape certificate and a
+                    portrait poster the same height, fully visible. */}
                 <div className="mt-auto border-t border-hairline px-5 py-4">
                   {a.certificateUrl ? (
                     isPdf(a.certificateUrl) ? (
@@ -91,16 +105,35 @@ export default function Achievements({
                         View certificate (PDF) ↗
                       </a>
                     ) : (
-                      <a href={a.certificateUrl} target="_blank" rel="noreferrer" className="block">
-                        <SiteImage
-                          preset="certificate"
-                          src={a.certificateUrl}
-                          alt={`Certificate for ${a.title}, ${a.event} ${a.year}`}
-                          width={800}
-                          height={560}
-                          className="h-72 w-full border border-hairline bg-paper-deep object-contain p-2"
-                        />
-                      </a>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => toggle(a.id)}
+                          aria-expanded={open.has(a.id)}
+                          className="font-mono text-xs text-accent underline underline-offset-2"
+                        >
+                          {open.has(a.id)
+                            ? "Hide certificate ↑"
+                            : "View certificate ↓"}
+                        </button>
+                        {open.has(a.id) && (
+                          <a
+                            href={a.certificateUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mt-3 block"
+                          >
+                            <SiteImage
+                              preset="certificate"
+                              src={a.certificateUrl}
+                              alt={`Certificate for ${a.title}, ${a.event} ${a.year}`}
+                              width={800}
+                              height={560}
+                              className="h-72 w-full border border-hairline bg-paper-deep object-contain p-2"
+                            />
+                          </a>
+                        )}
+                      </>
                     )
                   ) : (
                     <p className="font-mono text-xs text-muted">
