@@ -124,10 +124,7 @@ export default function FeaturedShowcase({
       >
         {String(i + 1).padStart(2, "0")}
       </span>
-      {/* The content column scrolls internally on short screens (with
-          the scrollbar hidden) instead of ever clipping against the
-          panel's borders. */}
-      <div className="relative max-h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative">
         <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
           <span>
             Featured {i + 1} of {n} — Project Nº {(indexOf.get(p.id) ?? 0) + 1}
@@ -137,7 +134,10 @@ export default function FeaturedShowcase({
           </span>
         </div>
 
-        <h3 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.02] sm:text-5xl xl:text-6xl">
+        {/* The title size is tied to the viewport height (svh) so the
+            whole panel — title, text, metrics, links — always fits the
+            stage without anything needing to scroll inside it. */}
+        <h3 className="mt-5 max-w-4xl font-display text-[clamp(2.1rem,5.2svh+1rem,3.75rem)] font-semibold leading-[1.02]">
           {p.displayTitle}
         </h3>
         <p className="mt-3 max-w-2xl text-base text-ink-soft sm:text-lg">
@@ -149,7 +149,9 @@ export default function FeaturedShowcase({
 
         {p.metrics.length > 0 && (
           <dl className="mt-5 max-w-2xl border-t border-hairline">
-            {p.metrics.map((m) => (
+            {/* Three rows max on the stage — the full metric set lives
+                on the case study. Keeps every panel the same height. */}
+            {p.metrics.slice(0, 3).map((m) => (
               <div
                 key={m.label}
                 className="flex items-baseline justify-between gap-3 border-b border-hairline py-1.5"
