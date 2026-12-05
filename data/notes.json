@@ -1,1 +1,58 @@
-[{"date":"2026-10-06","excerpt":"Fine-tuning Qwen3-4B on a laptop GPU with 8.55 GB of VRAM, every token of context was paid for in memory. Past 1,280 tokens, training started paging into system RAM and slowed tenfold — so I capped the sequence there and split long judgments head-and-tail instead.","id":"legaltrace-1280-tokens","relatedProject":"legaltrace-finetuning","sections":[{"heading":"The problem","paragraphs":["I was fine-tuning Qwen3-4B to draft headnotes from Indian Supreme Court judgments, on a laptop RTX 5050 with 8.55 GB of dedicated VRAM. Judgments run long, and the more of each one the model can see, the more material the headnote can draw on. But on this GPU, memory was the whole budget: every extra token of sequence length had to be paid for in VRAM I didn't have."]},{"heading":"What I tried","paragraphs":["I probed sequence lengths from 512 up to 2,048 before committing to a number. Past 1,280, training no longer fit in dedicated memory — Windows began paging over PCIe into shared system RAM, and throughput dropped roughly tenfold. So I pinned max_seq_len to 1,280 and gave longer judgments a 70/30 head–tail split: keep the opening — the charges, the facts, the prosecution's case — and the closing section, where the court's holding usually appears, and drop the middle. At 1,280 tokens, 62.9% of judgments fit whole, and the split still preserves 79.8% of the text on average."]},{"heading":"What I learned","paragraphs":["The cap bought real headroom: the full QLoRA run peaked at 6.4 GB of training VRAM instead of paging. And the model still learned — ROUGE-L F1 rose from 0.2310 for the zero-shot baseline to 0.2690 for the full adapter. The habit I've kept since: on small hardware, the context window is a budget you spend, not a spec you max out. Let the probe numbers set it, not the model's advertised maximum."]}],"slug":"legaltrace-1280-tokens","title":"Why I capped LegalTrace at 1,280 tokens"}]
+[
+ {
+  "date": "2026-10-06",
+  "excerpt": "Fine-tuning Qwen3-4B on a laptop GPU with 8.55 GB of VRAM, every token of context was paid for in memory. Past 1,280 tokens, training started paging into system RAM and slowed tenfold — so I capped the sequence there and split long judgments head-and-tail instead.",
+  "id": "legaltrace-1280-tokens",
+  "relatedProject": "legaltrace-finetuning",
+  "sections": [
+   {
+    "heading": "The problem",
+    "paragraphs": [
+     "I was fine-tuning Qwen3-4B to draft headnotes from Indian Supreme Court judgments, on a laptop RTX 5050 with 8.55 GB of dedicated VRAM. Judgments run long, and the more of each one the model can see, the more material the headnote can draw on. But on this GPU, memory was the whole budget: every extra token of sequence length had to be paid for in VRAM I didn't have."
+    ]
+   },
+   {
+    "heading": "What I tried",
+    "paragraphs": [
+     "I probed sequence lengths from 512 up to 2,048 before committing to a number. Past 1,280, training no longer fit in dedicated memory — Windows began paging over PCIe into shared system RAM, and throughput dropped roughly tenfold. So I pinned max_seq_len to 1,280 and gave longer judgments a 70/30 head–tail split: keep the opening — the charges, the facts, the prosecution's case — and the closing section, where the court's holding usually appears, and drop the middle. At 1,280 tokens, 62.9% of judgments fit whole, and the split still preserves 79.8% of the text on average."
+    ]
+   },
+   {
+    "heading": "What I learned",
+    "paragraphs": [
+     "The cap bought real headroom: the full QLoRA run peaked at 6.4 GB of training VRAM instead of paging. And the model still learned — ROUGE-L F1 rose from 0.2310 for the zero-shot baseline to 0.2690 for the full adapter. The habit I've kept since: on small hardware, the context window is a budget you spend, not a spec you max out. Let the probe numbers set it, not the model's advertised maximum."
+    ]
+   }
+  ],
+  "slug": "legaltrace-1280-tokens",
+  "title": "Why I capped LegalTrace at 1,280 tokens"
+ },
+ {
+  "date": "2026-12-05",
+  "excerpt": "PaySim's legacy fraud rule — flag any single transfer over 200,000 — had perfect precision: every flag it ever raised was real fraud. It also caught 16 of 8,213 frauds. On why a rule can be flawless and useless at the same time.",
+  "id": "the-rule-that-was-never-wrong",
+  "relatedProject": "jiraba",
+  "sections": [
+   {
+    "heading": "The problem",
+    "paragraphs": [
+     "jiraba is my exploratory notebook on PaySim, a simulated mobile-money dataset: 6,362,620 transactions, of which 8,213 are fraud — 0.13%, and every one of them hiding in just two transaction types, TRANSFER and CASH_OUT. The dataset ships with a legacy business rule already in place, the isFlaggedFraud column: flag any single transfer over 200,000. Before building any model, I wanted to know how good the incumbent actually was."
+    ]
+   },
+   {
+    "heading": "What I tried",
+    "paragraphs": [
+     "I scored the rule like a classifier. Across all 6.36 million transactions it had fired exactly 16 times — and all 16 were genuine fraud. Zero false positives, so its precision is a perfect 1.0000. But recall is 16 out of 8,213: 0.19%. The other 8,197 frauds — 99.81% of them — passed under the threshold in silence. The notebook's other uncomfortable number: a model that predicts “not fraud” for everything scores 99.8709% accuracy on this data while catching nothing at all."
+    ]
+   },
+   {
+    "heading": "What I learned",
+    "paragraphs": [
+     "Precision without recall is a vanity metric. A rule tuned to only fire when it is certain will look flawless in every review — no angry customers, no false alarms — while almost every real attack walks past it. Two habits came out of this notebook: benchmark the incumbent before modelling anything, because the baseline defines what “good” has to beat; and on data this imbalanced, judge by PR-AUC and recall at a fixed false-positive rate — never by accuracy."
+    ]
+   }
+  ],
+  "slug": "the-rule-that-was-never-wrong",
+  "title": "The rule that was never wrong"
+ }
+]
