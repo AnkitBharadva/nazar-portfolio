@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-10-06",
-  "excerpt": "Fine-tuning Qwen3-4B on a laptop GPU with 8.55 GB of VRAM, every token of context was paid for in memory. Past 1,280 tokens, training started paging into system RAM and slowed tenfold — so I capped the sequence there and split long judgments head-and-tail instead.",
+  "excerpt": "Fine-tuning Qwen3-4B on a laptop GPU with 8.55 GB of VRAM, every token of context was paid for in memory. Past 1,280 tokens, training started paging into system RAM and slowed tenfold \u2014 so I capped the sequence there and split long judgments head-and-tail instead.",
   "id": "legaltrace-1280-tokens",
   "relatedProject": "legaltrace-finetuning",
   "sections": [
@@ -14,13 +14,13 @@
    {
     "heading": "What I tried",
     "paragraphs": [
-     "I probed sequence lengths from 512 up to 2,048 before committing to a number. Past 1,280, training no longer fit in dedicated memory — Windows began paging over PCIe into shared system RAM, and throughput dropped roughly tenfold. So I pinned max_seq_len to 1,280 and gave longer judgments a 70/30 head–tail split: keep the opening — the charges, the facts, the prosecution's case — and the closing section, where the court's holding usually appears, and drop the middle. At 1,280 tokens, 62.9% of judgments fit whole, and the split still preserves 79.8% of the text on average."
+     "I probed sequence lengths from 512 up to 2,048 before committing to a number. Past 1,280, training no longer fit in dedicated memory \u2014 Windows began paging over PCIe into shared system RAM, and throughput dropped roughly tenfold. So I pinned max_seq_len to 1,280 and gave longer judgments a 70/30 head\u2013tail split: keep the opening \u2014 the charges, the facts, the prosecution's case \u2014 and the closing section, where the court's holding usually appears, and drop the middle. At 1,280 tokens, 62.9% of judgments fit whole, and the split still preserves 79.8% of the text on average."
     ]
    },
    {
     "heading": "What I learned",
     "paragraphs": [
-     "The cap bought real headroom: the full QLoRA run peaked at 6.4 GB of training VRAM instead of paging. And the model still learned — ROUGE-L F1 rose from 0.2310 for the zero-shot baseline to 0.2690 for the full adapter. The habit I've kept since: on small hardware, the context window is a budget you spend, not a spec you max out. Let the probe numbers set it, not the model's advertised maximum."
+     "The cap bought real headroom: the full QLoRA run peaked at 6.4 GB of training VRAM instead of paging. And the model still learned \u2014 ROUGE-L F1 rose from 0.2310 for the zero-shot baseline to 0.2690 for the full adapter. The habit I've kept since: on small hardware, the context window is a budget you spend, not a spec you max out. Let the probe numbers set it, not the model's advertised maximum."
     ]
    }
   ],
@@ -29,30 +29,62 @@
  },
  {
   "date": "2026-12-05",
-  "excerpt": "PaySim's legacy fraud rule — flag any single transfer over 200,000 — had perfect precision: every flag it ever raised was real fraud. It also caught 16 of 8,213 frauds. On why a rule can be flawless and useless at the same time.",
+  "excerpt": "PaySim's legacy fraud rule \u2014 flag any single transfer over 200,000 \u2014 had perfect precision: every flag it ever raised was real fraud. It also caught 16 of 8,213 frauds. On why a rule can be flawless and useless at the same time.",
   "id": "the-rule-that-was-never-wrong",
   "relatedProject": "jiraba",
   "sections": [
    {
     "heading": "The problem",
     "paragraphs": [
-     "jiraba is my exploratory notebook on PaySim, a simulated mobile-money dataset: 6,362,620 transactions, of which 8,213 are fraud — 0.13%, and every one of them hiding in just two transaction types, TRANSFER and CASH_OUT. The dataset ships with a legacy business rule already in place, the isFlaggedFraud column: flag any single transfer over 200,000. Before building any model, I wanted to know how good the incumbent actually was."
+     "jiraba is my exploratory notebook on PaySim, a simulated mobile-money dataset: 6,362,620 transactions, of which 8,213 are fraud \u2014 0.13%, and every one of them hiding in just two transaction types, TRANSFER and CASH_OUT. The dataset ships with a legacy business rule already in place, the isFlaggedFraud column: flag any single transfer over 200,000. Before building any model, I wanted to know how good the incumbent actually was."
     ]
    },
    {
     "heading": "What I tried",
     "paragraphs": [
-     "I scored the rule like a classifier. Across all 6.36 million transactions it had fired exactly 16 times — and all 16 were genuine fraud. Zero false positives, so its precision is a perfect 1.0000. But recall is 16 out of 8,213: 0.19%. The other 8,197 frauds — 99.81% of them — passed under the threshold in silence. The notebook's other uncomfortable number: a model that predicts “not fraud” for everything scores 99.8709% accuracy on this data while catching nothing at all."
+     "I scored the rule like a classifier. Across all 6.36 million transactions it had fired exactly 16 times \u2014 and all 16 were genuine fraud. Zero false positives, so its precision is a perfect 1.0000. But recall is 16 out of 8,213: 0.19%. The other 8,197 frauds \u2014 99.81% of them \u2014 passed under the threshold in silence. The notebook's other uncomfortable number: a model that predicts \u201cnot fraud\u201d for everything scores 99.8709% accuracy on this data while catching nothing at all."
     ]
    },
    {
     "heading": "What I learned",
     "paragraphs": [
-     "Precision without recall is a vanity metric. A rule tuned to only fire when it is certain will look flawless in every review — no angry customers, no false alarms — while almost every real attack walks past it. Two habits came out of this notebook: benchmark the incumbent before modelling anything, because the baseline defines what “good” has to beat; and on data this imbalanced, judge by PR-AUC and recall at a fixed false-positive rate — never by accuracy."
+     "Precision without recall is a vanity metric. A rule tuned to only fire when it is certain will look flawless in every review \u2014 no angry customers, no false alarms \u2014 while almost every real attack walks past it. Two habits came out of this notebook: benchmark the incumbent before modelling anything, because the baseline defines what \u201cgood\u201d has to beat; and on data this imbalanced, judge by PR-AUC and recall at a fixed false-positive rate \u2014 never by accuracy."
     ]
    }
   ],
   "slug": "the-rule-that-was-never-wrong",
   "title": "The rule that was never wrong"
+ },
+ {
+  "date": "2026-12-05",
+  "excerpt": "Moj never lets the model write a sentence. It asks for one letter, reads the logprob of that token, and turns it into a calibrated probability \u2014 93.64% positive on the one fully documented sample run.",
+  "id": "why-moj-reads-logprobs",
+  "relatedProject": "moj",
+  "sections": [
+   {
+    "heading": "The problem",
+    "paragraphs": [
+     "Moj classifies social media comments \u2014 English, Hindi, Hinglish, emojis, political memes, sarcasm \u2014 into sentiment, content moderation, stance, and custom tasks. The usual way to do that with an LLM is to ask it to generate an answer in words and parse the text back. That is slow, and the words it picks are not a probability: a confident-sounding sentence can hide a coin-flip underneath.",
+     "I wanted a number I could trust and compare \u2014 the model's actual confidence in each label \u2014 not a sentence I had to interpret."
+    ]
+   },
+   {
+    "heading": "What I tried",
+    "paragraphs": [
+     "Instead of generating text, Moj asks the model to answer with a single letter \u2014 one token \u2014 and reads the logprob of that token straight from the model, running locally on quantized Qwen3.5-9B or DeepSeek-V4-Pro through Ollama and llama.cpp. The logprobs are renormalised in linear space into probabilities over the label set.",
+     "A single letter has its own trap: models favour some letters over others regardless of the content. So Moj runs each comment three times with the options cyclically permuted and averages the result \u2014 cyclic option-order debiasing \u2014 then applies Platt temperature scaling to calibrate the final probabilities. And because thousands of comments can sit under one post, the post's context is computed once and shared through KV prompt caching instead of being re-read for every comment.",
+     "On the one fully documented sample run in the Moj README \u2014 the comment \"Full support to the team, adivasi school repair is essential\" \u2014 that pipeline reports Sentiment Positive 93.64%, Moderation Neither 99.71%, and Stance Supports 91.42%. The README also reports sub-200ms latency per task, calibration error (ECE) under 0.05, and 11/11 tests passing; those are README figures, not numbers I re-ran independently."
+    ]
+   },
+   {
+    "heading": "What I learned",
+    "paragraphs": [
+     "A classification label is only as useful as the confidence behind it, and the cheapest place to get honest confidence from an LLM is the token it was about to emit anyway \u2014 you just have to stop it from talking first. Debiasing and calibration are not polish on top of that idea; without the 3-pass permutation, the letter itself is a confounder, and without temperature scaling, the raw logprobs are overconfident.",
+     "The habit I've kept since: when I need a decision from a model, ask for the smallest possible output and measure it, instead of asking for prose and grading the prose."
+    ]
+   }
+  ],
+  "slug": "why-moj-reads-logprobs",
+  "title": "Why Moj never lets the model write sentences"
  }
 ]
