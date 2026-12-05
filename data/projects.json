@@ -395,35 +395,6 @@
     "updated": "2026-08-14"
   },
   {
-    "description": "User speaks → Deepgram STT → LLM → Murf Falcon TTS → LiveKit → user hears. Swap the system prompt to build anything from customer support to language tutors. Fork of the official murf-ai starter.",
-    "displayTitle": "Voice Agent Starter — Murf Falcon + LiveKit",
-    "empty": false,
-    "featured": false,
-    "files": 100,
-    "fork": true,
-    "forkCredit": "Fork of murf-ai/murf-livekit-starter. The README's latency and pricing specs are Murf's own claims, not Ankit's.",
-    "id": "murf-livekit-starter",
-    "language": "TypeScript",
-    "liveDemo": "https://murf-livekit-starter-opal.vercel.app",
-    "metrics": [],
-    "name": "murf-livekit-starter",
-    "notes": null,
-    "repo": "https://github.com/AnkitBharadva/murf-livekit-starter",
-    "sealed": false,
-    "stack": [
-      "TypeScript",
-      "Python",
-      "LiveKit",
-      "Murf Falcon",
-      "Deepgram"
-    ],
-    "stars": 0,
-    "synthetic": false,
-    "tagline": "A production voice AI agent starter: speak, transcribe, think, speak back.",
-    "template": false,
-    "updated": "2026-08-09"
-  },
-  {
     "description": "Two Jupyter notebooks with their datasets: Heart.ipynb with heart.csv (heart disease) and insurance.ipynb with insurance.csv (insurance). A fork, kept as learning material.",
     "displayTitle": "Machine learning notebooks — heart disease & insurance",
     "empty": false,
