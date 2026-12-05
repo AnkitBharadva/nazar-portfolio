@@ -566,33 +566,6 @@
     "updated": "2026-03-16"
   },
   {
-    "description": "An earlier portfolio attempt: a static index.html with project imagery (project-chand, project-safety, project-stock and more). It is template-based — the page title still reads “Huy Phan Portfolio”, the template author's name.",
-    "displayTitle": "folio — an earlier portfolio experiment",
-    "empty": false,
-    "featured": false,
-    "files": 146,
-    "fork": false,
-    "forkCredit": null,
-    "id": "folio",
-    "language": "HTML",
-    "liveDemo": null,
-    "metrics": [],
-    "name": "folio",
-    "notes": "No README in the repo. Shown honestly as a template-based experiment, not an original design.",
-    "repo": "https://github.com/AnkitBharadva/folio",
-    "sealed": true,
-    "stack": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "stars": 0,
-    "synthetic": false,
-    "tagline": "A static single-page portfolio site built on a template.",
-    "template": true,
-    "updated": "2026-03-07"
-  },
-  {
     "description": "Built for the AMD Slingshot Hackathon. Gmail → Chrome extension → FastAPI backend → Google Calendar. Structured LLM extraction with confidence scores plus rule-based deterministic scheduling, a stateless privacy-first design (zero retention), user-initiated execution, and property-based correctness validation. Documented in the repo with execution flow, architecture, process flow and wireframes.",
     "displayTitle": "AI Execution Agent — email chaos to calendar clarity",
     "empty": false,
