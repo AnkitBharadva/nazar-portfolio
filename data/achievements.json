@@ -34,5 +34,14 @@
     "description": "Team Trinetra built an AI-powered F1 analytics platform combining speech recognition, emotion detection, and race telemetry.",
     "certificateUrl": "/api/uploads/mxablw0k-whatsapp-image-2026-12-05-at-4.49.20-pm.jpeg",
     "certificateName": "WhatsApp Image 2026-12-05 at 4.49.20 PM.jpeg"
+  },
+  {
+    "id": "into-the-scrape-verse-2026",
+    "title": "Top 50",
+    "event": "Into the Scrape-Verse",
+    "year": 2026,
+    "description": "Developed ScraperOps, an autonomous web scraper monitoring platform featuring 4-layer drift detection, AI-powered self-healing, and automated recovery using Bright Data Scraper Studio.",
+    "certificateUrl": "/api/uploads/mxabqgx0-scrape-verse_page-0001.jpg",
+    "certificateName": "scrape verse_page-0001.jpg"
   }
 ]
