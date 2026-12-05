@@ -54,7 +54,7 @@ function Check({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 accent-[#1e40af]"
+        className="h-4 w-4 accent-[#1d3b2a]"
       />
       {label}
     </label>
