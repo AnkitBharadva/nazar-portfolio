@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCachedSiteData } from "@/lib/store";
-import { formatNoteDate } from "@/lib/notes";
+import { formatNoteDate, noteCategory } from "@/lib/notes";
 
 export const dynamic = "force-dynamic";
 
@@ -70,10 +70,14 @@ export default async function NotePage({
       </Link>
 
       <header className="mt-8 border-b-2 border-ink pb-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-          Field Notes — {formatNoteDate(note.date)}
+        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-rust">
+          {noteCategory(note)}
+          <span className="text-muted">
+            {"  "}·{"  "}
+            {formatNoteDate(note.date)}
+          </span>
         </p>
-        <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
+        <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-accent sm:text-5xl">
           {note.title}
         </h1>
       </header>
@@ -92,8 +96,8 @@ export default async function NotePage({
       </article>
 
       {related && (
-        <aside className="mt-12 border border-hairline bg-paper-deep px-5 py-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+        <aside className="mt-12 border-l-4 border-rust bg-note px-5 py-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-rust">
             From the case study
           </p>
           <p className="mt-2 font-display text-xl font-medium leading-snug">

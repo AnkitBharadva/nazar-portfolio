@@ -10,6 +10,12 @@
   --color-accent: #1d3b2a;
   --color-accent-deep: #14291d;
   --color-gold: #b45309;
+  /* Brick rust + card beige for the Field Notes design, sampled from
+     Ankit's reference screenshot (Dec 5): the rust carries the card's
+     left border, its kicker and the heading's full stop; the beige is
+     the card's ground. */
+  --color-rust: #a23d2a;
+  --color-note: #eae5d5;
   --color-veil: #0d2118;
 
   --font-display: "Fraunces", Georgia, serif;

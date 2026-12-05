@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteData } from "@/lib/store";
-import { formatNoteDate, sortNotes } from "@/lib/notes";
+import { formatNoteDate, noteCategory, sortNotes } from "@/lib/notes";
 
 export const dynamic = "force-dynamic";
 
@@ -45,14 +45,11 @@ export default async function NotesIndex() {
         ← Back to portfolio
       </Link>
 
-      <header className="mt-8 border-b-2 border-ink pb-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-          Field Notes — from Ahmedabad
-        </p>
-        <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl">
-          Field Notes
+      <header className="mt-8">
+        <h1 className="font-display text-5xl font-semibold leading-none text-accent sm:text-6xl">
+          Field Notes<span className="text-rust">.</span>
         </h1>
-        <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
+        <p className="mt-5 max-w-2xl leading-relaxed text-ink-soft">
           The portfolio shows what I built. These notes explain why I built it
           that way — one engineering decision at a time: the problem, what I
           tried, and what I learned.
@@ -62,27 +59,37 @@ export default async function NotesIndex() {
       {ordered.length === 0 ? (
         <p className="mt-10 text-ink-soft">No notes yet.</p>
       ) : (
-        <ol className="mt-4">
-          {ordered.map((note) => (
-            <li key={note.id} className="border-b border-hairline py-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-                {formatNoteDate(note.date)}
+        <div className="mt-10 flex flex-col gap-5">
+          {ordered.map((note, i) => (
+            <article
+              key={note.id}
+              className="border-l-4 border-rust bg-note px-6 py-7 sm:px-8"
+            >
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-rust">
+                {noteCategory(note)}
+                <span className="text-muted">
+                  {"  "}·{"  "}
+                  {formatNoteDate(note.date)}
+                </span>
               </p>
-              <h2 className="mt-2 font-display text-2xl font-semibold leading-snug sm:text-3xl">
-                <Link href={`/notes/${note.slug}`} className="hover:text-accent-deep">
+              <h2
+                className={`mt-3 font-display font-semibold leading-[1.08] text-accent ${
+                  i === 0 ? "text-4xl sm:text-5xl" : "text-3xl"
+                }`}
+              >
+                <Link
+                  href={`/notes/${note.slug}`}
+                  className="underline decoration-1 underline-offset-[6px] hover:text-accent-deep"
+                >
                   {note.title}
                 </Link>
               </h2>
-              <p className="mt-2 leading-relaxed text-ink-soft">{note.excerpt}</p>
-              <Link
-                href={`/notes/${note.slug}`}
-                className="mt-3 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
-              >
-                Read the note
-              </Link>
-            </li>
+              <p className="mt-3 line-clamp-2 leading-relaxed text-ink-soft">
+                {note.excerpt}
+              </p>
+            </article>
           ))}
-        </ol>
+        </div>
       )}
     </main>
   );

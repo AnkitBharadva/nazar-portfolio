@@ -25,6 +25,24 @@ export function formatNoteDate(iso: string): string {
   return `${Number(day)} ${monthName} ${year}`;
 }
 
+/**
+ * The card kicker: the note's topic, derived from its related project.
+ * Notes carry no category field of their own (the admin editor has no
+ * input for one), so the topic lives here — one line per project that
+ * has notes, with a plain fallback for any future project.
+ */
+const NOTE_CATEGORIES: Record<string, string> = {
+  "legaltrace-finetuning": "Model fine-tuning",
+  jiraba: "Fraud detection",
+  moj: "Model calibration",
+  venu: "Systems design",
+  ssip25: "Computer vision",
+};
+
+export function noteCategory(note: Note): string {
+  return (note.relatedProject && NOTE_CATEGORIES[note.relatedProject]) || "Field note";
+}
+
 /** URL slug from a note title: lowercase, words joined by hyphens. */
 export function slugifyNoteTitle(title: string): string {
   return (
