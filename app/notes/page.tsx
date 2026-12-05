@@ -46,7 +46,7 @@ export default async function NotesIndex() {
       </Link>
 
       <header className="mt-8">
-        <h1 className="font-display text-5xl font-semibold leading-none text-accent sm:text-6xl">
+        <h1 className="font-display text-5xl font-semibold leading-none text-ink sm:text-6xl">
           Field Notes<span className="text-rust">.</span>
         </h1>
         <p className="mt-5 max-w-2xl leading-relaxed text-ink-soft">

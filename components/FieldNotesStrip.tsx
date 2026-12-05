@@ -61,7 +61,7 @@ export default function FieldNotesStrip({
   return (
     <section aria-label="Field Notes" className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
       <div className="flex items-end justify-between gap-6">
-        <h2 className="font-display text-5xl font-semibold leading-none text-accent sm:text-6xl">
+        <h2 className="font-display text-5xl font-semibold leading-none text-ink sm:text-6xl">
           Field Notes<span className="text-rust">.</span>
         </h2>
         <Link
