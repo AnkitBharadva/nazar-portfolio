@@ -395,33 +395,6 @@
     "updated": "2026-08-14"
   },
   {
-    "description": "Two Jupyter notebooks with their datasets: Heart.ipynb with heart.csv (heart disease) and insurance.ipynb with insurance.csv (insurance). A fork, kept as learning material.",
-    "displayTitle": "Machine learning notebooks — heart disease & insurance",
-    "empty": false,
-    "featured": false,
-    "files": 9,
-    "fork": true,
-    "forkCredit": "Fork — no README, no stated results.",
-    "id": "machine-learning-part-1",
-    "language": "Jupyter Notebook",
-    "liveDemo": null,
-    "metrics": [],
-    "name": "Machine-Learning-Part-1",
-    "notes": null,
-    "repo": "https://github.com/AnkitBharadva/Machine-Learning-Part-1",
-    "sealed": true,
-    "stack": [
-      "Python",
-      "Jupyter",
-      "pandas"
-    ],
-    "stars": 0,
-    "synthetic": false,
-    "tagline": "Learning notebooks on classic tabular datasets.",
-    "template": false,
-    "updated": "2026-07-26"
-  },
-  {
     "description": "An end-to-end computer vision system for PPE compliance: a FastAPI AI service running YOLOv8n, a Node/Express/Prisma backend with a PostgreSQL store and Socket.IO streaming, and a React + TypeScript monitoring frontend. Trained 100 epochs on CPU (2.8 hours); trained weights (best.pt, yolov8n.pt) are in the repo.",
     "displayTitle": "Real-Time PPE Compliance Detection with YOLOv8",
     "empty": false,
