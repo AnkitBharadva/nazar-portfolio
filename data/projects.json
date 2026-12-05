@@ -368,53 +368,6 @@
     "updated": "2026-08-17"
   },
   {
-    "description": "An SDK-first workflow engine: define multi-step AI workflows as Python/JSON graph schemas with 24+ reusable node types, compiled to LangGraph and executed via Prefect. Multi-provider LLMs, human-in-the-loop, RAG pipelines, versioned customer data, 27+ ready-to-use workflow definitions. In production at kiwiq.ai.",
-    "displayTitle": "KiwiQ AI Platform — multi-agent orchestration",
-    "empty": false,
-    "featured": false,
-    "files": 930,
-    "fork": true,
-    "forkCredit": "Fork. Designed, built from scratch and open-sourced by Raunak Bhandari, CTO and co-founder of KiwiQ AI — credited in the README acknowledgements. Not Ankit's build.",
-    "id": "kiwiq",
-    "language": "Python",
-    "liveDemo": null,
-    "metrics": [
-      {
-        "label": "Reusable node types",
-        "source": "per README",
-        "value": "24+"
-      },
-      {
-        "label": "Workflow definitions",
-        "source": "per README",
-        "value": "27+"
-      },
-      {
-        "label": "Enterprise AI agents",
-        "source": "per README",
-        "value": "200+"
-      }
-    ],
-    "name": "kiwiq",
-    "notes": null,
-    "repo": "https://github.com/AnkitBharadva/kiwiq",
-    "sealed": false,
-    "stack": [
-      "Python",
-      "LangGraph",
-      "Prefect",
-      "PostgreSQL",
-      "MongoDB",
-      "Weaviate",
-      "Redis"
-    ],
-    "stars": 0,
-    "synthetic": false,
-    "tagline": "Production-grade multi-agent orchestration: JSON-defined agents, multi-tier memory, observability.",
-    "template": false,
-    "updated": "2026-08-14"
-  },
-  {
     "description": "A retro tape-deck player, curated 80s & 90s Hindi and Gujarati hits, a hand-drawn SVG rickshaw that idles playfully, and a scroll fare meter that increases as you scroll down the page. Pure static HTML/CSS/vanilla JS, no frameworks. “Sabarmati na kinare se, Law Garden tak.”",
     "displayTitle": "Auto Rickshaw — a nostalgic Ahmedabad playlist",
     "empty": false,
