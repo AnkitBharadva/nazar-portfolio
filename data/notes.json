@@ -86,5 +86,38 @@
   ],
   "slug": "why-moj-reads-logprobs",
   "title": "Why Moj never lets the model write sentences"
+ },
+ {
+  "date": "2026-12-05",
+  "excerpt": "Venu is an intelligence workstation that never talks to the network. Every sentence it generates has to trace back to a source chunk \u2014 or it doesn't get written.",
+  "id": "why-venu-never-talks-to-the-network",
+  "relatedProject": "venu",
+  "sections": [
+   {
+    "heading": "The problem",
+    "paragraphs": [
+     "Venu turns confidential documents into deliverables \u2014 summaries, briefs, reports \u2014 in a setting where the documents must never leave the machine. The usual GenAI setup phones home: API calls, telemetry, hosted models. For sensitive material, that is the whole risk, not a side detail.",
+     "The second problem is trust. A fluent summary of a confidential file is useless if nobody can check where each sentence came from. A model that paraphrases freely can invent a claim, soften a number, or merge two sources into one confident-sounding line \u2014 and the reader has no way to catch it."
+    ]
+   },
+   {
+    "heading": "What I tried",
+    "paragraphs": [
+     "Venu is built as a strict enclave: zero network egress. Nothing it does reaches the network, and the health endpoint reports the airgap state directly. Inside the enclave, three pieces do the work: an ingestion engine that chunks the source documents, a provenance kernel that traces every generated claim back to its source chunk with character offsets, and a defense enclave that holds the boundary.",
+     "The rule the provenance kernel enforces is simple \u2014 100% claim-to-chunk provenance. Every sentence in an output must point at the chunk it came from. If a claim has no source chunk behind it, it doesn't ship. A tamper-evident ledger backs that up: a linear SHA-256 audit chain records what happened, and a verify endpoint checks the chain end to end.",
+     "The README reports 65/65 tests passing and average latency under 20ms; those are the project's own README figures, not numbers I re-ran independently."
+    ]
+   },
+   {
+    "heading": "What I learned",
+    "paragraphs": [
+     "An airgap is not a deployment detail you bolt on at the end \u2014 it shapes every design decision, from how models are served locally to how you prove, rather than assert, that nothing left the machine. The airgap endpoint exists because \"trust me, it's offline\" is not an answer.",
+     "And provenance turned out to be the more interesting half. Zero egress protects the input; claim-to-chunk tracing protects the output. The first stops a leak, the second stops a lie \u2014 and for anything a reader has to act on, the second is what makes the system usable at all.",
+     "The habit I've kept since: when a system handles material people can't afford to lose or misquote, design the audit trail first and the generation second."
+    ]
+   }
+  ],
+  "slug": "why-venu-never-talks-to-the-network",
+  "title": "Why Venu never talks to the network"
  }
 ]
