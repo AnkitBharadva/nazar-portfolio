@@ -173,9 +173,6 @@ export default function ProjectCard({
               transactions; it is not real UPI data.
             </p>
           )}
-          {project.notes && (
-            <p className="mt-3 text-xs leading-relaxed text-muted">{project.notes}</p>
-          )}
         </div>
       </div>
 

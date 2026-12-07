@@ -28,7 +28,7 @@
    }
   ],
   "name": "jiraba",
-  "notes": "PaySim is synthetic mobile-money simulation data — not real UPI transactions. The repo's own audit found a one-line exact-balance-drain rule catches 97.63% of fraud with 0 false positives; the ML value is the leakage-isolated, out-of-time methodology. Full pipeline since Dec 7: src package, 15 tests, model/data cards; the original EDA notebook is preserved in notebooks/ and docs.",
+  "notes": "PaySim is synthetic mobile-money simulation data — not real UPI transactions. The repo's own audit found a one-line exact-balance-drain rule catches 97.63% of fraud with 0 false positives; the ML value is the leakage-isolated, out-of-time methodology. The original EDA notebook is preserved in notebooks/ and docs.",
   "repo": "https://github.com/AnkitBharadva/jiraba",
   "sealed": false,
   "stack": [
