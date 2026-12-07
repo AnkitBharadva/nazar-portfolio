@@ -8,7 +8,9 @@
  *   repo (bytes missing from the file headers), so they are deliberately
  *   NOT used.
  * - RWIS: TRAINING_DETAILS.md documents val_batch*_pred.jpg as
- *   "Validation predictions" for the wagon detector.
+ *   "Validation predictions" for the wagon detector. Since Dec 7 the repo
+ *   also ships assets/demo.gif, a side-by-side raw vs annotated reel,
+ *   shown second on the case-study page.
  *
  * Everything else found in the audit repos is site decoration or template
  * stock (AutoRikshaw's Ahmedabad photos, folio's template imagery,
@@ -41,6 +43,13 @@ const PROJECT_SCREENSHOTS: Record<string, RepoScreenshot[]> = {
         "Validation predictions — wagon detector (documented in TRAINING_DETAILS.md).",
       width: 1200,
       height: 692,
+    },
+    {
+      src: "/screenshots/rwis/demo.gif",
+      caption:
+        "Demo reel — raw input vs annotated inspection output (assets/demo.gif in the repo).",
+      width: 640,
+      height: 180,
     },
   ],
 };

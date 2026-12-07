@@ -1,5 +1,99 @@
 [
  {
+  "description": "A full ML engineering case study on 6,362,620 PaySim transactions: LightGBM on leakage-isolated pre-transaction features across strict, on-us and post-settlement tracks, with chronological out-of-time evaluation, bootstrap confidence intervals, shortcut-removal ablations, isotonic calibration and a cost-sensitive 3-tier MFA policy. FastAPI scoring service with sub-5 ms in-process latency, 15 tests, and model, data and architecture-decision docs in the repo.",
+  "displayTitle": "PaySim Financial Fraud Detection",
+  "empty": false,
+  "featured": false,
+  "files": 43,
+  "fork": false,
+  "forkCredit": null,
+  "id": "jiraba",
+  "language": "Jupyter Notebook",
+  "liveDemo": null,
+  "metrics": [
+   {
+    "label": "PR-AUC, no-shortcut track (OOT)",
+    "source": "repo docs",
+    "value": "0.8818"
+   },
+   {
+    "label": "Calibration, Isotonic ECE",
+    "source": "repo docs",
+    "value": "0.000114"
+   },
+   {
+    "label": "Exact-drain rule recall (audit)",
+    "source": "repo docs",
+    "value": "97.63%"
+   }
+  ],
+  "name": "jiraba",
+  "notes": "PaySim is synthetic mobile-money simulation data — not real UPI transactions. The repo's own audit found a one-line exact-balance-drain rule catches 97.63% of fraud with 0 false positives; the ML value is the leakage-isolated, out-of-time methodology. Full pipeline since Dec 7: src package, 15 tests, model/data cards; the original EDA notebook is preserved in notebooks/ and docs.",
+  "repo": "https://github.com/AnkitBharadva/jiraba",
+  "sealed": false,
+  "stack": [
+   "Python",
+   "LightGBM",
+   "scikit-learn",
+   "FastAPI",
+   "SHAP",
+   "pandas",
+   "NumPy"
+  ],
+  "stars": 0,
+  "synthetic": true,
+  "tagline": "Leakage-isolated, temporally validated fraud detection on PaySim.",
+  "template": false,
+  "updated": "2026-12-07"
+ },
+ {
+  "description": "WagonEYE — end-to-end railway wagon inspection: YOLOv11n wagon and damage detection, bidirectional line-crossing counting, Laplacian blur gating with conditional MPRNet deblurring, EasyOCR with temporal voting, and a decoupled Streamlit dashboard. ONNX and TensorRT runtimes, GitHub Actions CI, and a demo reel in the repo. Three custom-trained models are downloaded separately (per README).",
+  "displayTitle": "WagonEYE — Railway Wagon Inspection System",
+  "empty": false,
+  "featured": false,
+  "files": 658,
+  "fork": false,
+  "forkCredit": null,
+  "id": "rwis",
+  "language": "Python",
+  "liveDemo": null,
+  "metrics": [
+   {
+    "label": "Wagon detection mAP@50",
+    "source": "per README",
+    "value": "73.6%"
+   },
+   {
+    "label": "Damage detection mAP@50",
+    "source": "per README",
+    "value": "71.8%"
+   },
+   {
+    "label": "Counting throughput (5.mp4)",
+    "source": "per README",
+    "value": "18.95 FPS"
+   }
+  ],
+  "name": "RWIS",
+  "notes": "README rebranded the project WagonEYE (Dec 7). Models were removed from the repo — download separately. Demo reel assets/demo.gif added; TensorRT/ONNX benchmark files included.",
+  "repo": "https://github.com/AnkitBharadva/RWIS",
+  "sealed": false,
+  "stack": [
+   "Python",
+   "PyTorch",
+   "YOLOv11",
+   "ByteTrack",
+   "TensorRT",
+   "EasyOCR",
+   "Streamlit"
+  ],
+  "stars": 0,
+  "synthetic": false,
+  "tagline": "End-to-end AI video pipeline for railway wagon inspection.",
+  "template": false,
+  "updated": "2026-12-07"
+ },
+ {
   "description": "Self-hosted document retrieval with access control enforced in Qdrant. FastAPI queues PDF ingestion for an RQ worker; Docling extracts text and Markdown tables with page geometry, BGE-M3 produces dense and sparse embeddings (Nomic fallback), and retrieval is restricted by tenant, clearance, group membership and direct grants via short-lived read-only JWT scopes. Retrieved chunks carry source filename, content hash, page number and bounding boxes. PostgreSQL stores identities and job status; FalkorDB is provisioned for the graph phase.",
   "displayTitle": "Access-Controlled Multimodal Retrieval System",
   "empty": false,
@@ -85,51 +179,6 @@
   "tagline": "High-throughput, calibrated classification for multilingual social media comments.",
   "template": false,
   "updated": "2026-11-03"
- },
- {
-  "description": "Exploratory analysis of 6,362,620 transactions across 11 columns, with full documentation in Markdown, PDF and HTML. The headline finding in the notebook's own docs: 100% of fraud sits in TRANSFER (4,097 cases) and CASH_OUT (4,116 cases).",
-  "displayTitle": "PaySim Financial Fraud Detection",
-  "empty": false,
-  "featured": false,
-  "files": 6,
-  "fork": false,
-  "forkCredit": null,
-  "id": "jiraba",
-  "language": "Jupyter Notebook",
-  "liveDemo": null,
-  "metrics": [
-   {
-    "label": "Transactions analysed",
-    "source": "repo docs",
-    "value": "6,362,620"
-   },
-   {
-    "label": "Fraud rate",
-    "source": "repo docs",
-    "value": "0.1291%"
-   },
-   {
-    "label": "Fraud in TRANSFER + CASH_OUT",
-    "source": "repo docs",
-    "value": "100%"
-   }
-  ],
-  "name": "jiraba",
-  "notes": "PaySim is synthetic mobile-money simulation data — not real UPI transactions. No README in the repo; documented from its INDEX.md.",
-  "repo": "https://github.com/AnkitBharadva/jiraba",
-  "sealed": true,
-  "stack": [
-   "Python",
-   "Jupyter",
-   "pandas",
-   "matplotlib",
-   "seaborn"
-  ],
-  "stars": 0,
-  "synthetic": true,
-  "tagline": "A 54-cell EDA and feature-engineering notebook on the PaySim dataset.",
-  "template": false,
-  "updated": "2026-10-31"
  },
  {
   "description": "Built on Scrapling. A fast API engine (Fetcher with curl-cffi TLS fingerprint spoofing) and a stealth browser engine (StealthySession / Camoufox, Cloudflare solving) extract profiles, posts, media items, comments and likes. Adaptive Gaussian delays, exponential backoff on HTTP 429, proxy pool rotation, cookie support, and a CLI with JSON/CSV export.",
@@ -576,36 +625,6 @@
   "tagline": "Find specific scenes inside videos with natural-language queries.",
   "template": false,
   "updated": "2026-04-17"
- },
- {
-  "description": "Real-time wagon detection (YOLOv11n + ByteTrack multi-object tracking), bidirectional wagon counting across a virtual line, damage detection (dents, breakage, door issues), and EasyOCR wagon identification with MPRNet ROI deblurring and CLAHE low-light enhancement. A Streamlit Mission Control dashboard monitors it all, with multi-threaded CPU-only execution. Three custom-trained models must be downloaded separately (per README).",
-  "displayTitle": "Railway Wagon Inspection System",
-  "empty": false,
-  "featured": false,
-  "files": 624,
-  "fork": false,
-  "forkCredit": null,
-  "id": "rwis",
-  "language": "Python",
-  "liveDemo": null,
-  "metrics": [],
-  "name": "RWIS",
-  "notes": null,
-  "repo": "https://github.com/AnkitBharadva/RWIS",
-  "sealed": false,
-  "stack": [
-   "Python",
-   "PyTorch",
-   "YOLOv11",
-   "ByteTrack",
-   "EasyOCR",
-   "Streamlit"
-  ],
-  "stars": 0,
-  "synthetic": false,
-  "tagline": "End-to-end AI video pipeline for railway wagon inspection.",
-  "template": false,
-  "updated": "2026-03-16"
  },
  {
   "description": "Built for the AMD Slingshot Hackathon. Gmail → Chrome extension → FastAPI backend → Google Calendar. Structured LLM extraction with confidence scores plus rule-based deterministic scheduling, a stateless privacy-first design (zero retention), user-initiated execution, and property-based correctness validation. Documented in the repo with execution flow, architecture, process flow and wireframes.",
