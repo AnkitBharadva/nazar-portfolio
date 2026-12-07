@@ -4,9 +4,12 @@
  * safe in both the edge runtime (homepage card) and the Node runtime
  * (per-project card).
  *
- * Design follows the site's editorial system: ink-dark background,
- * paper text, restrained gold accent, and the evil-eye motif drawn from
- * nested circles (gold rim, deep-blue iris, dark pupil, white glint).
+ * Two variants, both in the site's editorial system:
+ * - "dark" (default): ink-dark background, paper text, restrained gold
+ *   accent, and the evil-eye motif drawn from nested circles (gold rim,
+ *   deep-blue iris, dark pupil, white glint). Used by per-project cards.
+ * - "light": the formal card — paper background, ink serif name, a gold
+ *   rule under the name, and no eye. Used by the homepage preview.
  * No custom fonts (ImageResponse cannot use next/font) and no external
  * images — system font stacks only.
  */
@@ -16,8 +19,10 @@ const PAPER = "#faf8f3";
 const GOLD = "#b45309";
 const IRIS = "#1e40af";
 const PUPIL = "#0b0f1a";
-const MUTED = "#a8a294";
-const RULE = "#3d3a34";
+const MUTED_DARK = "#a8a294";
+const MUTED_LIGHT = "#6f695d";
+const RULE_DARK = "#3d3a34";
+const HAIRLINE = "#e3dccf";
 
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "'Helvetica Neue', Arial, sans-serif";
@@ -82,12 +87,96 @@ export default function OgCard({
   title,
   subtitle,
   footer,
+  variant = "dark",
 }: {
   eyebrow: string;
   title: string;
   subtitle: string;
   footer: string;
+  variant?: "dark" | "light";
 }) {
+  if (variant === "light") {
+    return (
+      <div
+        style={{
+          width: "1200px",
+          height: "630px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "56px 64px",
+          background: PAPER,
+          color: INK,
+          fontFamily: SANS,
+          borderTop: `4px solid ${GOLD}`,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: MONO,
+            fontSize: 21,
+            letterSpacing: 4,
+            color: GOLD,
+            textTransform: "uppercase",
+            paddingTop: 8,
+          }}
+        >
+          {eyebrow}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: SERIF,
+              fontSize: 76,
+              lineHeight: 1.05,
+              fontWeight: 600,
+            }}
+          >
+            {title}
+          </div>
+          <div
+            style={{
+              width: 120,
+              height: 3,
+              background: GOLD,
+              marginTop: 28,
+            }}
+          />
+          <div
+            style={{
+              fontSize: 30,
+              lineHeight: 1.35,
+              color: MUTED_LIGHT,
+              marginTop: 24,
+            }}
+          >
+            {subtitle}
+          </div>
+        </div>
+
+        <div
+          style={{
+            borderTop: `1px solid ${HAIRLINE}`,
+            paddingTop: 22,
+            fontFamily: MONO,
+            fontSize: 20,
+            letterSpacing: 2,
+            color: MUTED_LIGHT,
+          }}
+        >
+          {footer}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       style={{
@@ -146,7 +235,7 @@ export default function OgCard({
           style={{
             fontSize: 30,
             lineHeight: 1.35,
-            color: MUTED,
+            color: MUTED_DARK,
             marginTop: 18,
           }}
         >
@@ -156,12 +245,12 @@ export default function OgCard({
 
       <div
         style={{
-          borderTop: `1px solid ${RULE}`,
+          borderTop: `1px solid ${RULE_DARK}`,
           paddingTop: 22,
           fontFamily: MONO,
           fontSize: 20,
           letterSpacing: 2,
-          color: MUTED,
+          color: MUTED_DARK,
         }}
       >
         {footer}

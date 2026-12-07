@@ -35,7 +35,7 @@ const mono = IBM_Plex_Mono({
 
 const siteTitle = "Ankit Bharadva";
 const siteDescription =
-  "Portfolio of Ankit Bharadva, a Computer Engineering student building machine learning, data and Generative AI systems. Four projects on show; the rest start sealed behind the evil eye — remove the nazar to read the case study.";
+  "Portfolio of Ankit Bharadva, Computer Engineering student at Gujarat Technological University, Ahmedabad. Applied machine learning, local LLMs, and computer vision.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -51,15 +51,24 @@ export const metadata: Metadata = {
     siteName: siteTitle,
     locale: "en_IN",
     type: "website",
-    // og:image comes from app/opengraph-image.tsx (Next picks it up
-    // automatically for this segment).
+    // The homepage card is versioned (?v=2) so link-preview caches in
+    // Telegram/WhatsApp fetch the new formal card instead of the old
+    // dark one. The route itself is still app/opengraph-image.tsx.
+    images: [
+      {
+        url: "/opengraph-image?v=2",
+        width: 1200,
+        height: 630,
+        alt: "Ankit Bharadva — Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
     // No creator handle: he has none on record, so none is claimed.
-    // twitter:image falls back to the og:image above.
+    images: ["/opengraph-image?v=2"],
   },
 };
 
