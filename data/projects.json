@@ -1,5 +1,36 @@
 [
  {
+  "description": "End-to-end OSINT and social media analysis platform that automates multi-platform data collection, entity resolution, narrative tracking, and predictive threat synthesis. A concurrent Playwright/Scrapling scraping fleet, a 3-tier sentiment and sarcasm cascade (rules, DeBERTa-v3, local/cloud LLM arbitration), dense-embedding semantic trend clustering, FalkorDB graph centrality, and a grounded RAG analyst chatbot behind a unified React command dashboard.",
+  "displayTitle": "Multi-Agent OSINT & Predictive RAG Platform",
+  "empty": false,
+  "featured": false,
+  "files": 558,
+  "fork": false,
+  "forkCredit": null,
+  "id": "social-sherlock",
+  "language": "Python",
+  "liveDemo": null,
+  "metrics": [],
+  "name": "Social Sherlock",
+  "notes": "No evaluation metrics are claimed — the README's Results section is an empty TODO.",
+  "repo": "https://github.com/AnkitBharadva/TheSocialSherlock",
+  "sealed": false,
+  "stack": [
+   "Python",
+   "FastAPI",
+   "LangGraph",
+   "React",
+   "PostgreSQL",
+   "Qdrant",
+   "FalkorDB"
+  ],
+  "stars": 0,
+  "synthetic": false,
+  "tagline": "Multi-agent OSINT, semantic trend radar, and predictive RAG analysis.",
+  "template": false,
+  "updated": "2026-12-07"
+ },
+ {
   "description": "A full ML engineering case study on 6,362,620 PaySim transactions: LightGBM on leakage-isolated pre-transaction features across strict, on-us and post-settlement tracks, with chronological out-of-time evaluation, bootstrap confidence intervals, shortcut-removal ablations, isotonic calibration and a cost-sensitive 3-tier MFA policy. FastAPI scoring service with sub-5 ms in-process latency, 15 tests, and model, data and architecture-decision docs in the repo.",
   "displayTitle": "PaySim Financial Fraud Detection",
   "empty": false,

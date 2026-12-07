@@ -7,12 +7,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Resume — Ankit Bharadva",
   description:
-    "Resume of Ankit Bharadva, a Computer Engineering student at Gujarat Technological University, Ahmedabad — 19 projects in machine learning, data and Generative AI, and five hackathon honours, all verified against the repos.",
+    "Resume of Ankit Bharadva, a Computer Engineering student at Gujarat Technological University, Ahmedabad — 20 projects in machine learning, data and Generative AI, and five hackathon honours, all verified against the repos.",
   alternates: { canonical: "/resume" },
   openGraph: {
     title: "Resume — Ankit Bharadva",
     description:
-      "Resume of Ankit Bharadva — Computer Engineering student, 19 projects, five hackathon honours.",
+      "Resume of Ankit Bharadva — Computer Engineering student, 20 projects, five hackathon honours.",
     url: "/resume",
     siteName: "Ankit Bharadva",
     locale: "en_IN",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Resume — Ankit Bharadva",
     description:
-      "Resume of Ankit Bharadva — Computer Engineering student, 19 projects, five hackathon honours.",
+      "Resume of Ankit Bharadva — Computer Engineering student, 20 projects, five hackathon honours.",
   },
 };
 
