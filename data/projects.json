@@ -1,6 +1,48 @@
 [
  {
-  "description": "A production-grade inference engine that classifies multilingual social media comments \u2014 English, Hindi, Hinglish, emojis, political memes and sarcasm \u2014 into sentiment, content moderation, stance and custom tasks. Local LLM inference via Ollama (Qwen3.5-9B / DeepSeek-V4-Pro) with one-token logprob letter readout, cyclic option-order debiasing, Platt temperature scaling and post-context KV prompt caching. FastAPI service with a web GUI and a Tkinter desktop GUI.",
+  "description": "Self-hosted document retrieval with access control enforced in Qdrant. FastAPI queues PDF ingestion for an RQ worker; Docling extracts text and Markdown tables with page geometry, BGE-M3 produces dense and sparse embeddings (Nomic fallback), and retrieval is restricted by tenant, clearance, group membership and direct grants via short-lived read-only JWT scopes. Retrieved chunks carry source filename, content hash, page number and bounding boxes. PostgreSQL stores identities and job status; FalkorDB is provisioned for the graph phase.",
+  "displayTitle": "Access-Controlled Multimodal Retrieval System",
+  "empty": false,
+  "featured": false,
+  "files": 298,
+  "fork": false,
+  "forkCredit": null,
+  "id": "racked",
+  "language": "Python",
+  "liveDemo": null,
+  "metrics": [
+   {
+    "label": "Unit tests passing",
+    "source": "repo docs",
+    "value": "25 / 25"
+   },
+   {
+    "label": "Leakage checks",
+    "source": "repo docs",
+    "value": "6 users · 100 points"
+   }
+  ],
+  "name": "Racked",
+  "notes": "Phase 4 of the roadmap: PDF ingestion and secure retrieval are done; image OCR, audio transcription, graph retrieval and cited answers are planned. The Streamlit frontend is a placeholder until Phase 11.",
+  "repo": "https://github.com/AnkitBharadva/Racked",
+  "sealed": false,
+  "stack": [
+   "Python",
+   "FastAPI",
+   "Qdrant",
+   "Docling",
+   "BGE-M3",
+   "PostgreSQL",
+   "Docker"
+  ],
+  "stars": 0,
+  "synthetic": false,
+  "tagline": "Self-hosted document retrieval with access control enforced in Qdrant.",
+  "template": false,
+  "updated": "2026-12-05"
+ },
+ {
+  "description": "A production-grade inference engine that classifies multilingual social media comments — English, Hindi, Hinglish, emojis, political memes and sarcasm — into sentiment, content moderation, stance and custom tasks. Local LLM inference via Ollama (Qwen3.5-9B / DeepSeek-V4-Pro) with one-token logprob letter readout, cyclic option-order debiasing, Platt temperature scaling and post-context KV prompt caching. FastAPI service with a web GUI and a Tkinter desktop GUI.",
   "displayTitle": "Calibrated Probability Engine for Social Media Intelligence",
   "empty": false,
   "featured": true,
@@ -73,7 +115,7 @@
    }
   ],
   "name": "jiraba",
-  "notes": "PaySim is synthetic mobile-money simulation data \u2014 not real UPI transactions. No README in the repo; documented from its INDEX.md.",
+  "notes": "PaySim is synthetic mobile-money simulation data — not real UPI transactions. No README in the repo; documented from its INDEX.md.",
   "repo": "https://github.com/AnkitBharadva/jiraba",
   "sealed": true,
   "stack": [
@@ -141,7 +183,7 @@
   ],
   "stars": 0,
   "synthetic": false,
-  "tagline": "Videos, audio, transcripts, comments, community posts and polls \u2014 multi-threaded and resumable.",
+  "tagline": "Videos, audio, transcripts, comments, community posts and polls — multi-threaded and resumable.",
   "template": false,
   "updated": "2026-10-24"
  },
@@ -170,7 +212,7 @@
    {
     "label": "Training",
     "source": "per README",
-    "value": "176 steps \u00b7 2 epochs"
+    "value": "176 steps · 2 epochs"
    },
    {
     "label": "Peak inference VRAM",
@@ -197,7 +239,7 @@
  },
  {
   "description": "An air-gapped workstation for transforming intelligence into deliverables: ingestion of PDF, DOCX, PPTX, scanned OCR, 4K video and audio; a provenance kernel linking every output sentence to exact character offsets in the source; a tamper-evident SHA-256 audit chain and AES-256-GCM encrypted disk. Also includes an AIZ-Infographic Engine (7 air-gapped themes) and the HyperFrames motion video engine.",
-  "displayTitle": "VEN\u00dc \u2014 The Air-Gapped Intelligence Workstation",
+  "displayTitle": "VENÜ — The Air-Gapped Intelligence Workstation",
   "empty": false,
   "featured": true,
   "files": 968,
@@ -246,12 +288,12 @@
  },
  {
   "description": "An enterprise sales-operations platform: dual-ceiling discount governance (customer tier caps and product category ceilings), automated multi-depot fulfillment routing, calendar-day subscription proration, and a negotiation loop that re-routes policy-breaching counter-offers into managerial approval. NestJS backend, Next.js frontend, PostgreSQL + Prisma, pnpm monorepo, Docker.",
-  "displayTitle": "DealFlow360 \u2014 Enterprise Autonomous CPQ Platform",
+  "displayTitle": "DealFlow360 — Enterprise Autonomous CPQ Platform",
   "empty": false,
   "featured": false,
   "files": 163,
   "fork": true,
-  "forkCredit": "Fork \u2014 upstream / parent not stated in the repo. Latest commit by Ankit Bharadva (merge PR #5).",
+  "forkCredit": "Fork — upstream / parent not stated in the repo. Latest commit by Ankit Bharadva (merge PR #5).",
   "id": "odoogf",
   "language": "JavaScript",
   "liveDemo": null,
@@ -282,7 +324,7 @@
  },
  {
   "description": "Built for the Into the Scrape-Verse hackathon. Monitors whole fleets of scrapers around the clock, detects silent drift with a 4-layer validation engine, synthesises deterministic AI prompts from stored field intent, executes autonomous repair via `bdata scraper heal`, verifies the fix with mandatory post-heal re-validation, and keeps verifiable audit logs with rollback safety.",
-  "displayTitle": "ScraperOps \u2014 Autonomous Scraper Fleet Health",
+  "displayTitle": "ScraperOps — Autonomous Scraper Fleet Health",
   "empty": false,
   "featured": false,
   "files": 153,
@@ -290,7 +332,7 @@
   "forkCredit": null,
   "id": "spyderverse",
   "language": "Python",
-  "liveDemo": "https://spyderverse.vercel.app",
+  "liveDemo": null,
   "metrics": [],
   "name": "spyderverse",
   "notes": null,
@@ -322,7 +364,7 @@
   "liveDemo": null,
   "metrics": [],
   "name": "ProjectArgus",
-  "notes": "No README in the repo and no results published \u2014 described from the training script only. No accuracy or results are claimed.",
+  "notes": "No README in the repo and no results published — described from the training script only. No accuracy or results are claimed.",
   "repo": "https://github.com/AnkitBharadva/ProjectArgus",
   "sealed": true,
   "stack": [
@@ -338,7 +380,7 @@
  },
  {
   "description": "Synchronises cockpit radio audio with FastF1 telemetry to decode driver cognitive load at 340 km/h. Whisper speech-to-text, a Wav2Vec2 MSP-DIM continuous emotion engine, and a custom Tone-Detector-F1 classifier sort the driver into STRESSED, TIRED or CALM states on a live pit-wall dashboard. FastAPI backend, React 19 frontend.",
-  "displayTitle": "The Silent Co-Driver \u2014 F1 Vocal Stress Intelligence",
+  "displayTitle": "The Silent Co-Driver — F1 Vocal Stress Intelligence",
   "empty": false,
   "featured": false,
   "files": 51,
@@ -368,8 +410,8 @@
   "updated": "2026-08-17"
  },
  {
-  "description": "A retro tape-deck player, curated 80s & 90s Hindi and Gujarati hits, a hand-drawn SVG rickshaw that idles playfully, and a scroll fare meter that increases as you scroll down the page. Pure static HTML/CSS/vanilla JS, no frameworks. \u201cSabarmati na kinare se, Law Garden tak.\u201d",
-  "displayTitle": "Auto Rickshaw \u2014 a nostalgic Ahmedabad playlist",
+  "description": "A retro tape-deck player, curated 80s & 90s Hindi and Gujarati hits, a hand-drawn SVG rickshaw that idles playfully, and a scroll fare meter that increases as you scroll down the page. Pure static HTML/CSS/vanilla JS, no frameworks. “Sabarmati na kinare se, Law Garden tak.”",
+  "displayTitle": "Auto Rickshaw — a nostalgic Ahmedabad playlist",
   "empty": false,
   "featured": false,
   "files": 12,
@@ -447,15 +489,15 @@
   "updated": "2026-07-14"
  },
  {
-  "description": "A full-stack setup scaffold with automated install scripts: Next.js frontend on port 3000, Express backend on port 5000, PostgreSQL 18.4 with Prisma. The README is a setup guide only \u2014 the repo states no app-level description, so none is claimed here.",
+  "description": "A full-stack setup scaffold with automated install scripts: Next.js frontend on port 3000, Express backend on port 5000, PostgreSQL 18.4 with Prisma. The README is a setup guide only — the repo states no app-level description, so none is claimed here.",
   "displayTitle": "OdooHack starter scaffold",
   "empty": false,
   "featured": false,
   "files": 29,
   "fork": true,
-  "forkCredit": "Fork \u2014 scaffold only; what the app does is not stated in the repo.",
+  "forkCredit": "Fork — scaffold only; what the app does is not stated in the repo.",
   "id": "odoohack2026",
-  "language": "TypeScript",
+  "language": "JavaScript",
   "liveDemo": null,
   "metrics": [],
   "name": "OdooHack2026",
@@ -476,7 +518,7 @@
   "updated": "2026-07-12"
  },
  {
-  "description": "A state-of-the-art traffic system in two files: a core simulation engine (IntersectionController + YOLO detection across four video streams) and a Streamlit dashboard for live monitoring. Green-light duration adapts to traffic density \u2014 7 seconds per detected vehicle, within configurable limits \u2014 with yellow and all-red clearance phases. Emergency vehicle priority is a placeholder in the README.",
+  "description": "A state-of-the-art traffic system in two files: a core simulation engine (IntersectionController + YOLO detection across four video streams) and a Streamlit dashboard for live monitoring. Green-light duration adapts to traffic density — 7 seconds per detected vehicle, within configurable limits — with yellow and all-red clearance phases. Emergency vehicle priority is a placeholder in the README.",
   "displayTitle": "4-Way Adaptive Traffic Management System",
   "empty": false,
   "featured": false,
@@ -518,7 +560,7 @@
   "liveDemo": null,
   "metrics": [],
   "name": "video_search_project",
-  "notes": "The code lives here \u2014 its README clone URL points at the (empty) video_search repo.",
+  "notes": "The code lives here — its README clone URL points at the (empty) video_search repo.",
   "repo": "https://github.com/AnkitBharadva/video_search_project",
   "sealed": false,
   "stack": [
@@ -566,8 +608,8 @@
   "updated": "2026-03-16"
  },
  {
-  "description": "Built for the AMD Slingshot Hackathon. Gmail \u2192 Chrome extension \u2192 FastAPI backend \u2192 Google Calendar. Structured LLM extraction with confidence scores plus rule-based deterministic scheduling, a stateless privacy-first design (zero retention), user-initiated execution, and property-based correctness validation. Documented in the repo with execution flow, architecture, process flow and wireframes.",
-  "displayTitle": "AI Execution Agent \u2014 email chaos to calendar clarity",
+  "description": "Built for the AMD Slingshot Hackathon. Gmail → Chrome extension → FastAPI backend → Google Calendar. Structured LLM extraction with confidence scores plus rule-based deterministic scheduling, a stateless privacy-first design (zero retention), user-initiated execution, and property-based correctness validation. Documented in the repo with execution flow, architecture, process flow and wireframes.",
+  "displayTitle": "AI Execution Agent — email chaos to calendar clarity",
   "empty": false,
   "featured": false,
   "files": 106,
@@ -589,13 +631,13 @@
   ],
   "stars": 0,
   "synthetic": false,
-  "tagline": "Deterministic AI orchestration that turns emails into scheduled tasks \u2014 without the black box.",
+  "tagline": "Deterministic AI orchestration that turns emails into scheduled tasks — without the black box.",
   "template": false,
   "updated": "2026-03-01"
  },
  {
   "description": "Syllabifies Devanagari text into graphemes and aksharas, then identifies the chandas against metrical datasets (curated lists, Vrttaratnakara data and more). Described in its GitHub description as an upgraded version of sanskrit-coders/chandas; the core classes are credited in-file to Avinash Vora.",
-  "displayTitle": "Chandas \u2014 Sanskrit meter identification",
+  "displayTitle": "Chandas — Sanskrit meter identification",
   "empty": false,
   "featured": false,
   "files": 34,
