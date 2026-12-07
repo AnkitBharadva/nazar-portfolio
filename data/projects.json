@@ -12,7 +12,7 @@
   "liveDemo": null,
   "metrics": [],
   "name": "Social Sherlock",
-  "notes": "No evaluation metrics are claimed — the README's Results section is an empty TODO.",
+  "notes": "No evaluation metrics are claimed — the README's Results section is an empty TODO. Details are limited while the project is under evaluation for Smart India Hackathon 2026 (SIH26).",
   "repo": "https://github.com/AnkitBharadva/TheSocialSherlock",
   "sealed": false,
   "stack": [
