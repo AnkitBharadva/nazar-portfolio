@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import type { Project } from "@/lib/types";
 
 function formatDate(iso: string): string {
@@ -23,13 +20,9 @@ function formatDate(iso: string): string {
  * next enters from the right — until all four have shown, then the page
  * scrolls on into the collection as normal.
  *
- * Motion is a GSAP timeline scrubbed by ScrollTrigger (Dec 18, 2026
- * rebuild): panels travel left to right, ghost numerals and panel
- * content parallax against the travel, titles rise word by word as
- * their panel lands, and metric rows cascade in. The stage still pins
- * with CSS sticky — Lenis scrolls natively, so sticky and
- * ScrollTrigger agree — and React state only tracks which panel is
- * active, for pointer events and aria.
+ * Transforms are written straight to the DOM from a rAF-throttled scroll
+ * handler (no React re-render per scroll frame); React state only tracks
+ * which panel is active, for pointer events and aria.
  *
  * Under prefers-reduced-motion there is no pinning or sliding: the same
  * panels render as a plain vertical stack. That stack is also what
@@ -76,183 +69,56 @@ export default function FeaturedShowcase({
 
   useEffect(() => {
     if (!showcase) return;
-    const wrap = wrapRef.current;
-    const stage = stageRef.current;
-    if (!wrap || !stage) return;
+    let raf = 0;
 
-    gsap.registerPlugin(ScrollTrigger, SplitText);
-    const panels = panelRefs.current.filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (panels.length !== n) return;
-
-    // The final stretch of travel is dwell: the last panel rests fully
-    // on stage before the page scrolls on into the collection.
-    const DWELL = 0.45;
-    const total = n - 1 + DWELL;
-    const splits: SplitText[] = [];
-
-    const ctx = gsap.context(() => {
-      // Starting positions: first panel on stage, the rest waiting
-      // offstage right. Ghost numerals keep their -50% vertical
-      // centring inside GSAP so x-parallax never drops it.
-      panels.forEach((panel, i) => {
-        gsap.set(panel, {
-          xPercent: i === 0 ? 0 : 100,
-          visibility: i === 0 ? "visible" : "hidden",
-        });
-        const ghost = panel.querySelector(".ghost-numeral");
-        if (ghost) gsap.set(ghost, { yPercent: -50 });
+    const update = () => {
+      raf = 0;
+      const wrap = wrapRef.current;
+      const stage = stageRef.current;
+      if (!wrap || !stage) return;
+      const rect = wrap.getBoundingClientRect();
+      // The stage pins at its sticky top offset (the masthead height),
+      // not at the viewport top — progress must be measured from the
+      // moment it pins, or the last panel is still sliding in when the
+      // stage lets go. The final 40svh of travel is dwell: the last
+      // panel rests fully on stage before the page scrolls on.
+      const topOffset = parseFloat(getComputedStyle(stage).top) || 0;
+      const travel = wrap.offsetHeight - stage.offsetHeight;
+      const effective = Math.max(1, travel - window.innerHeight * 0.4);
+      const p = Math.min(1, Math.max(0, (topOffset - rect.top) / effective));
+      const s = p * (n - 1);
+      panelRefs.current.forEach((panel, i) => {
+        if (!panel) return;
+        panel.style.transform = `translate3d(${(i - s) * 100}%, 0, 0)`;
+        panel.style.visibility = Math.abs(s - i) < 1.02 ? "visible" : "hidden";
       });
-
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: wrap,
-          // Progress is measured from the moment the stage pins at its
-          // sticky offset below the masthead, over exactly the wrap's
-          // travel — or the last panel is still sliding when the stage
-          // lets go.
-          start: () =>
-            `top top+=${parseFloat(getComputedStyle(stage).top) || 0}`,
-          end: () => `+=${wrap.offsetHeight - stage.offsetHeight}`,
-          scrub: 0.5,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const s = Math.min(n - 1, self.progress * total);
-            panels.forEach((panel, i) => {
-              panel.style.visibility =
-                Math.abs(s - i) < 1.02 ? "visible" : "hidden";
-            });
-            const current = Math.round(s);
-            if (counterRef.current) {
-              counterRef.current.textContent = String(current + 1).padStart(
-                2,
-                "0",
-              );
-            }
-            if (hintRef.current) {
-              hintRef.current.style.opacity = s < 0.05 ? "1" : "0";
-            }
-            if (current !== activeRef.current) {
-              activeRef.current = current;
-              setActive(current);
-            }
-          },
-        },
-      });
-
-      panels.forEach((panel, i) => {
-        const ghost = panel.querySelector(".ghost-numeral");
-        const inner = panel.querySelector(".panel-inner");
-        const title = panel.querySelector(".panel-title");
-        const rows = panel.querySelectorAll(".metric-row");
-        // The window this panel spends crossing the stage: it enters
-        // during transition i-1 and leaves during transition i. The
-        // first panel starts on stage; the last rests through dwell.
-        const enterAt = Math.max(0, i - 1);
-        const leaveAt = Math.min(i, n - 2);
-        const spanStart = i === 0 ? 0 : enterAt;
-        const spanEnd = i === n - 1 ? total : leaveAt + 1;
-
-        if (i > 0) {
-          tl.fromTo(
-            panel,
-            { xPercent: 100 },
-            { xPercent: 0, duration: 1 },
-            enterAt,
-          );
-        }
-        if (i < n - 1) {
-          tl.to(panel, { xPercent: -100, duration: 1 }, leaveAt);
-        }
-
-        // Parallax: the ghost numeral drifts against the travel, the
-        // content lags slightly behind its panel — depth without
-        // leaving the editorial grid.
-        if (ghost) {
-          tl.fromTo(
-            ghost,
-            { xPercent: 22 },
-            { xPercent: -22, duration: spanEnd - spanStart },
-            spanStart,
-          );
-        }
-        if (inner) {
-          tl.fromTo(
-            inner,
-            { xPercent: 3.5 },
-            { xPercent: -3.5, duration: spanEnd - spanStart },
-            spanStart,
-          );
-        }
-
-        // Title words rise as the panel lands; metric rows cascade
-        // after them. The first panel is already on stage, so its
-        // title plays over the opening scroll instead of on load.
-        if (title) {
-          // No word mask here: the title's 1.02 line-height is too
-          // tight and a mask would clip descenders. Words fade-rise.
-          const split = SplitText.create(title, { type: "words" });
-          splits.push(split);
-          if (i === 0) {
-            // Already on stage when the section arrives — play once
-            // as it enters, never leave the first title waiting on
-            // scroll progress.
-            gsap.from(split.words, {
-              y: 28,
-              opacity: 0,
-              duration: 0.7,
-              stagger: 0.04,
-              ease: "power3.out",
-              scrollTrigger: { trigger: wrap, start: "top 78%", once: true },
-            });
-          } else {
-            tl.from(
-              split.words,
-              {
-                y: 28,
-                opacity: 0,
-                duration: 0.45,
-                stagger: 0.035,
-                ease: "power2.out",
-              },
-              enterAt + 0.18,
-            );
-          }
-        }
-        if (rows.length > 0 && i > 0) {
-          tl.from(
-            rows,
-            {
-              opacity: 0,
-              x: 18,
-              duration: 0.4,
-              stagger: 0.07,
-              ease: "power2.out",
-            },
-            enterAt + 0.42,
-          );
-        }
-      });
-
-      // Progress hairline completes exactly as the last panel lands,
-      // before the dwell.
       if (fillRef.current) {
-        tl.fromTo(
-          fillRef.current,
-          { scaleX: 0 },
-          { scaleX: 1, duration: n - 1 },
-          0,
-        );
+        fillRef.current.style.transform = `scaleX(${p})`;
       }
-      // Hold the timeline open through the dwell.
-      tl.to({}, { duration: DWELL }, n - 1);
-    }, wrap);
+      const current = Math.round(s);
+      if (counterRef.current) {
+        counterRef.current.textContent = String(current + 1).padStart(2, "0");
+      }
+      if (hintRef.current) {
+        hintRef.current.style.opacity = s < 0.05 ? "1" : "0";
+      }
+      if (current !== activeRef.current) {
+        activeRef.current = current;
+        setActive(current);
+      }
+    };
 
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      splits.forEach((split) => split.revert());
-      ctx.revert();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, [showcase, n]);
 
@@ -261,11 +127,11 @@ export default function FeaturedShowcase({
       {/* Ghost numeral — the panel's place in the showcase. */}
       <span
         aria-hidden
-        className="ghost-numeral pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 select-none font-display text-[9rem] font-semibold leading-none text-hairline/50 sm:block lg:text-[12rem]"
+        className="pointer-events-none absolute -right-3 top-1/2 hidden -translate-y-1/2 select-none font-display text-[9rem] font-semibold leading-none text-hairline/50 sm:block lg:text-[12rem]"
       >
         {String(i + 1).padStart(2, "0")}
       </span>
-      <div className="panel-inner relative">
+      <div className="relative">
         <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
           <span>
             Featured {i + 1} of {n} — Project Nº {(indexOf.get(p.id) ?? 0) + 1}
@@ -278,7 +144,7 @@ export default function FeaturedShowcase({
         {/* The title size is tied to the viewport height (svh) so the
             whole panel — title, text, metrics, links — always fits the
             stage without anything needing to scroll inside it. */}
-        <h3 className="panel-title mt-5 max-w-4xl font-display text-[clamp(2.1rem,5.2svh+1rem,3.75rem)] font-semibold leading-[1.02]">
+        <h3 className="mt-5 max-w-4xl font-display text-[clamp(2.1rem,5.2svh+1rem,3.75rem)] font-semibold leading-[1.02]">
           {p.displayTitle}
         </h3>
         <p className="mt-3 max-w-2xl text-base text-ink-soft sm:text-lg">
@@ -295,7 +161,7 @@ export default function FeaturedShowcase({
             {p.metrics.slice(0, 3).map((m) => (
               <div
                 key={m.label}
-                className="metric-row flex items-baseline justify-between gap-3 border-b border-hairline py-1.5"
+                className="flex items-baseline justify-between gap-3 border-b border-hairline py-1.5"
               >
                 <dt className="min-w-0 text-xs text-muted">{m.label}</dt>
                 <dd className="text-right font-mono text-sm font-semibold">
