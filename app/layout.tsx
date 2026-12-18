@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteUrl } from "@/lib/siteUrl";
 import CursorCharm from "@/components/CursorCharm";
+import Motion from "@/components/Motion";
 
 const display = Fraunces({
   variable: "--font-display",
@@ -84,6 +85,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         {children}
+        <Motion />
         <Analytics />
         <CursorCharm />
       </body>

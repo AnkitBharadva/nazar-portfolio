@@ -8,7 +8,7 @@ function displayPhone(phone: string): string {
 }
 
 const chipCls =
-  "border border-ink bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent";
+  "inline-block border border-ink bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent";
 
 /**
  * Email-first Connect section: the email address is the hero action (big,
@@ -45,7 +45,7 @@ export default function Connect({ profile }: { profile: Profile }) {
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
             05 — Connect
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+          <h2 data-split="scroll" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
             Let&rsquo;s talk.
           </h2>
         </div>
@@ -58,7 +58,7 @@ export default function Connect({ profile }: { profile: Profile }) {
           <div className="mt-8">
             <a
               href={`mailto:${email}`}
-              className="break-all font-display text-2xl font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-deep sm:text-3xl"
+              className="email-sweep break-all font-display text-2xl font-semibold text-accent hover:text-accent-deep sm:text-3xl"
             >
               {email}
             </a>
@@ -70,6 +70,7 @@ export default function Connect({ profile }: { profile: Profile }) {
             <a
               key={chip.label}
               href={chip.href}
+              data-magnetic
               {...(chip.external ? { target: "_blank", rel: "noreferrer" } : {})}
               className={chipCls}
             >
@@ -82,14 +83,16 @@ export default function Connect({ profile }: { profile: Profile }) {
               href={resumeHref}
               target="_blank"
               rel="noreferrer"
-              className="border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
+              data-magnetic
+              className="inline-block border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
             >
               Resume ↗
             </a>
           ) : (
             <Link
               href="/resume"
-              className="border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
+              data-magnetic
+              className="inline-block border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
             >
               Resume
             </Link>

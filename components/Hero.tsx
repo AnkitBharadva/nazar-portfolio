@@ -83,7 +83,7 @@ export default function Hero({
               gold — the hero is the cover, so it carries no section
               number (numbering starts at 02 — The work below). Without
               a location the old numbered kicker returns. */}
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold" data-reveal>
             {profile.location ? (
               <>
                 <span aria-hidden="true">◇</span> {profile.location}
@@ -92,6 +92,7 @@ export default function Hero({
               "01 — About"
             )}
           </p>
+            <div data-rule className="mt-4 h-px w-full bg-ink/70" aria-hidden="true" />
             <div className="mt-3">
               <h1
                 aria-label={profile.name}
@@ -102,8 +103,8 @@ export default function Hero({
             </div>
             {profile.tagline ? (
               <p
-                className="fade-up mt-8 font-sans text-2xl font-bold leading-snug tracking-[-0.01em] sm:text-3xl"
-                style={{ animationDelay: "100ms" }}
+                data-split="load"
+                className="mt-8 font-sans text-2xl font-bold leading-snug tracking-[-0.01em] sm:text-3xl"
               >
                 {profile.tagline}
               </p>
@@ -122,7 +123,8 @@ export default function Hero({
             >
               <a
                 href="#projects"
-                className="border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
+                data-magnetic
+                className="inline-block border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
               >
                 Explore my work
               </a>
@@ -131,14 +133,16 @@ export default function Hero({
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="border border-ink px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                  data-magnetic
+                  className="inline-block border border-ink px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
                   Résumé
                 </a>
               ) : (
                 <Link
                   href="/resume"
-                  className="border border-ink px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                  data-magnetic
+                  className="inline-block border border-ink px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
                   Résumé
                 </Link>
@@ -183,7 +187,7 @@ export default function Hero({
             >
               {stats.map((s) => (
                 <div key={s.label} className="bg-white px-4 py-3">
-                  <dd className="font-display text-2xl font-semibold">{s.value}</dd>
+                  <dd className="font-display text-2xl font-semibold" data-count>{s.value}</dd>
                   <dt className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                     {s.label}
                   </dt>

@@ -22,7 +22,7 @@ export default function ExperienceSection({
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
             03 — Experience
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+          <h2 data-split="scroll" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
             Experience
           </h2>
         </div>

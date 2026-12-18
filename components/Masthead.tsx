@@ -16,7 +16,7 @@ export default function Masthead({
     <header className="sticky top-0 z-40 border-b border-hairline bg-paper/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-5 py-3 sm:px-8">
         <Link href="/#top" className="flex min-w-0 items-center gap-2.5" aria-label="Back to top">
-          <EvilEye size={34} className="shrink-0" />
+          <EvilEye size={34} className="shrink-0" follow />
           <span className="truncate font-display text-base font-semibold leading-none sm:text-lg">{name}</span>
         </Link>
         {/* Simplified nav (Dec 2026): Work · Notes · About · Contact,

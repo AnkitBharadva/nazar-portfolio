@@ -15,7 +15,8 @@ export default function NoteCard({ note }: { note: Note }) {
   return (
     <Link
       href={`/notes/${note.slug}`}
-      className="group block border-l-4 border-rust bg-note px-6 py-7 sm:px-7"
+      data-reveal
+      className="note-card group block border-l-4 border-rust bg-note px-6 py-7 sm:px-7"
     >
       <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-rust">
         {noteCategory(note)}

@@ -44,7 +44,7 @@ export default function Achievements({
             <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
               04 — Honours
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+            <h2 data-split="scroll" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
               Achievements
             </h2>
           </div>
@@ -64,7 +64,7 @@ export default function Achievements({
         ) : (
           <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
             {achievements.map((a) => (
-              <li key={a.id} className="flex flex-col border border-hairline bg-white">
+              <li key={a.id} data-reveal className="flex flex-col border border-hairline bg-white">
                 <div className="flex items-start gap-4 px-5 py-5">
                   <span
                     aria-hidden="true"
@@ -116,23 +116,30 @@ export default function Achievements({
                             ? "Hide certificate ↑"
                             : "View certificate ↓"}
                         </button>
-                        {open.has(a.id) && (
-                          <a
-                            href={a.certificateUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-3 block"
-                          >
-                            <SiteImage
-                              preset="certificate"
-                              src={a.certificateUrl}
-                              alt={`Certificate for ${a.title}, ${a.event} ${a.year}`}
-                              width={800}
-                              height={560}
-                              className="h-72 w-full border border-hairline bg-paper-deep object-contain p-2"
-                            />
-                          </a>
-                        )}
+                        <div
+                          className="cert-expand"
+                          data-open={open.has(a.id)}
+                          aria-hidden={!open.has(a.id)}
+                        >
+                          <div className="overflow-hidden">
+                            <a
+                              href={a.certificateUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              tabIndex={open.has(a.id) ? 0 : -1}
+                              className="mt-3 block"
+                            >
+                              <SiteImage
+                                preset="certificate"
+                                src={a.certificateUrl}
+                                alt={`Certificate for ${a.title}, ${a.event} ${a.year}`}
+                                width={800}
+                                height={560}
+                                className="h-72 w-full border border-hairline bg-paper-deep object-contain p-2"
+                              />
+                            </a>
+                          </div>
+                        </div>
                       </>
                     )
                   ) : (

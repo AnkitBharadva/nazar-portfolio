@@ -33,10 +33,15 @@ export default function EvilEye({
   size = 64,
   className = "",
   glow = false,
+  follow = false,
 }: {
   size?: number;
   className?: string;
   glow?: boolean;
+  /** Prominent eyes (masthead, hero battu, footer) let their pupil
+      follow the cursor — see components/Motion.tsx. Sealed-card veils
+      never do. */
+  follow?: boolean;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const irisId = `iris-${uid}`;
@@ -49,6 +54,7 @@ export default function EvilEye({
       role="img"
       aria-label="Nazar battu evil eye"
       className={glow ? `eye-glow ${className}` : className}
+      {...(follow ? { "data-eye-follow": true } : {})}
     >
       <defs>
         <radialGradient id={irisId} cx="42%" cy="38%" r="75%">
@@ -64,13 +70,14 @@ export default function EvilEye({
       ))}
       {/* white of the eye */}
       <circle cx="50" cy="50" r="40" fill="#fdfbf6" />
-      {/* iris */}
-      <circle cx="50" cy="50" r="27" fill={`url(#${irisId})`} />
-      {/* pupil */}
-      <circle cx="50" cy="50" r="12" fill="#0a0a0a" />
-      {/* glass shine */}
-      <ellipse cx="41" cy="39" rx="7" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-24 41 39)" />
-      <circle cx="58" cy="60" r="2.4" fill="#ffffff" opacity="0.5" />
+      {/* iris + pupil + shine move together when the eye follows
+          the cursor; the white and rim stay put. */}
+      <g className="eye-pupil">
+        <circle cx="50" cy="50" r="27" fill={`url(#${irisId})`} />
+        <circle cx="50" cy="50" r="12" fill="#0a0a0a" />
+        <ellipse cx="41" cy="39" rx="7" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-24 41 39)" />
+        <circle cx="58" cy="60" r="2.4" fill="#ffffff" opacity="0.5" />
+      </g>
     </svg>
   );
 }

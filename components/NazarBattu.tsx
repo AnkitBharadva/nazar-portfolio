@@ -30,7 +30,7 @@ export default function NazarBattu({
             <span className="block h-2.5 w-2.5 rounded-full bg-ink" />
           </div>
           <div className="h-1.5 w-0.5 bg-ink" />
-          <EvilEye size={92} glow />
+          <EvilEye size={92} glow follow />
           <div className="h-1 w-0.5 bg-ink" />
           {/* The lemon + chillies sway on their own pivot, slightly out of
               phase with the whole battu — two pendulums, not one rigid

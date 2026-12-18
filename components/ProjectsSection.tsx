@@ -96,7 +96,7 @@ export default function ProjectsSection({
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
           02 — The work
         </p>
-        <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Projects</h2>
+        <h2 data-split="scroll" className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Projects</h2>
       </div>
 
       {/* The seal mechanic, stated once — it used to live in the strip

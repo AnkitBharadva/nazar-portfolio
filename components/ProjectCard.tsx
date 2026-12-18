@@ -56,6 +56,8 @@ export default function ProjectCard({
 
   return (
     <article
+      data-reveal
+      data-delay={(index % 4) * 70}
       className={`project-card relative flex flex-col border border-hairline bg-white ${ritual ? "ritual-shake" : ""}`}
     >
       {/* Card header — always visible. Number + language on top, then
@@ -69,7 +71,7 @@ export default function ProjectCard({
           {String(index + 1).padStart(2, "0")} · {project.language ?? "—"}
         </p>
         <div className="mt-1 flex items-start justify-between gap-3">
-          <h3 className="min-h-[3.125rem] min-w-0 font-display text-xl font-semibold leading-tight">
+          <h3 className="card-title min-h-[3.125rem] min-w-0 font-display text-xl font-semibold leading-tight">
             {project.name}
           </h3>
           <div className="flex shrink-0 items-center gap-1.5 pt-1">
