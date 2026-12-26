@@ -241,10 +241,7 @@ export default function CaseStudy({
                     >
                       <dt className="text-sm text-ink-soft">{m.label}</dt>
                       <dd className="font-mono text-base font-semibold sm:text-right">
-                        {m.value}{" "}
-                        <span className="font-sans text-xs font-normal text-muted">
-                          ({m.source})
-                        </span>
+                        {m.value}
                       </dd>
                     </div>
                   ))}

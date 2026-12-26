@@ -78,7 +78,7 @@
   "updated": "2026-12-07"
  },
  {
-  "description": "WagonEYE — end-to-end railway wagon inspection: YOLOv11n wagon and damage detection, bidirectional line-crossing counting, Laplacian blur gating with conditional MPRNet deblurring, EasyOCR with temporal voting, and a decoupled Streamlit dashboard. ONNX and TensorRT runtimes, GitHub Actions CI, and a demo reel in the repo. Three custom-trained models are downloaded separately (per README).",
+  "description": "WagonEYE — end-to-end railway wagon inspection: YOLOv11n wagon and damage detection, bidirectional line-crossing counting, Laplacian blur gating with conditional MPRNet deblurring, EasyOCR with temporal voting, and a decoupled Streamlit dashboard. ONNX and TensorRT runtimes, GitHub Actions CI, and a demo reel in the repo. Three custom-trained models are downloaded separately.",
   "displayTitle": "WagonEYE — Railway Wagon Inspection System",
   "empty": false,
   "featured": false,
@@ -91,22 +91,22 @@
   "metrics": [
    {
     "label": "Wagon detection mAP@50",
-    "source": "per README",
+    "source": "repo docs",
     "value": "73.6%"
    },
    {
     "label": "Damage detection mAP@50",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "71.8%"
    },
    {
     "label": "Counting throughput (5.mp4)",
-    "source": "per README",
+    "source": "repo docs",
     "value": "18.95 FPS"
    }
   ],
   "name": "RWIS",
-  "notes": "README rebranded the project WagonEYE (Dec 7). Models were removed from the repo — download separately. Demo reel assets/demo.gif added; TensorRT/ONNX benchmark files included.",
+  "notes": "Rebranded WagonEYE (Dec 7). Models were removed from the repo — download separately. Demo reel assets/demo.gif added; TensorRT/ONNX benchmark files included.",
   "repo": "https://github.com/AnkitBharadva/RWIS",
   "sealed": false,
   "stack": [
@@ -179,14 +179,14 @@
   "liveDemo": null,
   "metrics": [
    {
-    "label": "Latency per task",
-    "source": "per README",
-    "value": "Sub-200ms"
+    "label": "Latency p50 per task (baseline eval)",
+    "source": "verified in repo",
+    "value": "220–232ms"
    },
    {
-    "label": "Calibration (ECE)",
-    "source": "per README",
-    "value": "< 0.05"
+    "label": "Calibration ECE (baseline eval)",
+    "source": "verified in repo",
+    "value": "0.16–0.29"
    },
    {
     "label": "Tests passing",
@@ -281,22 +281,22 @@
   "metrics": [
    {
     "label": "Token accuracy",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "67.94%"
    },
    {
     "label": "ROUGE-L (F1)",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "0.2690"
    },
    {
     "label": "Training",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "176 steps · 2 epochs"
    },
    {
     "label": "Peak inference VRAM",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "3.58 GB"
    }
   ],
@@ -331,22 +331,22 @@
   "metrics": [
    {
     "label": "Claim-to-chunk provenance",
-    "source": "per README",
+    "source": "repo docs",
     "value": "100%"
    },
    {
     "label": "Network egress",
-    "source": "per README",
+    "source": "repo docs",
     "value": "Zero"
    },
    {
-    "label": "Tests passing",
-    "source": "per README",
-    "value": "65 / 65"
+    "label": "Backend test functions",
+    "source": "verified in repo",
+    "value": "100"
    },
    {
     "label": "Average latency",
-    "source": "per README",
+    "source": "repo docs",
     "value": "< 20ms"
    }
   ],
@@ -379,9 +379,9 @@
   "liveDemo": null,
   "metrics": [
    {
-    "label": "Verification suite",
-    "source": "per README",
-    "value": "8 / 8 passed"
+    "label": "E2E flow verification steps",
+    "source": "verified in repo",
+    "value": "8"
    }
   ],
   "name": "OdooGF",
@@ -530,22 +530,22 @@
   "metrics": [
    {
     "label": "mAP@50",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "96.5%"
    },
    {
     "label": "mAP@50-95",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "79.3%"
    },
    {
     "label": "Precision / Recall",
-    "source": "per README",
+    "source": "verified in repo",
     "value": "92.3% / 93.3%"
    },
    {
     "label": "Inference speed",
-    "source": "per README",
+    "source": "repo docs",
     "value": "7 FPS on CPU"
    }
   ],
