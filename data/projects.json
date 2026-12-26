@@ -1,5 +1,53 @@
 [
  {
+  "description": "Self-hosted retrieval over PDFs, images, recordings and selected PostgreSQL records, with access control enforced in Qdrant. Docling extracts PDF text and tables with page geometry, Qwen3-VL OCRs images and scanned pages with Tesseract cross-checks, and Whisper transcribes audio into timed segments. BGE-M3 hybrid search (Nomic fallback) runs under short-lived JWT scopes for tenant, clearance and direct or group grants; optional FalkorDB graph expansion rechecks every candidate through Qdrant. Answers verify each claim against its cited passage — a table cell, an audio time range, a database row — and refuse uniformly when the evidence is out of scope.",
+  "displayTitle": "Access-Controlled Multimodal Retrieval System",
+  "empty": false,
+  "featured": false,
+  "files": 368,
+  "fork": false,
+  "forkCredit": null,
+  "id": "racked",
+  "language": "Python",
+  "liveDemo": null,
+  "metrics": [
+   {
+    "label": "Unit tests passing",
+    "source": "verified in repo",
+    "value": "57 / 57"
+   },
+   {
+    "label": "Access regression requests",
+    "source": "repo docs",
+    "value": "510 · 6 identities"
+   },
+   {
+    "label": "Labelled retrieval recall@5",
+    "source": "repo docs",
+    "value": "11 / 11"
+   }
+  ],
+  "name": "Racked",
+  "notes": "Phase 12 complete: multimodal ingestion, graph and hybrid retrieval, and grounded generation are in. Evaluation uses synthetic demo data with a reference provider; live Groq generation and a full model-enabled rerun remain open verification items.",
+  "repo": "https://github.com/AnkitBharadva/Racked",
+  "sealed": false,
+  "stack": [
+   "Python",
+   "FastAPI",
+   "Qdrant",
+   "FalkorDB",
+   "Docling",
+   "BGE-M3",
+   "PostgreSQL",
+   "Docker"
+  ],
+  "stars": 0,
+  "synthetic": false,
+  "tagline": "Multimodal search and cited answers with access controls enforced at retrieval.",
+  "template": false,
+  "updated": "2026-12-26"
+ },
+ {
   "description": "End-to-end OSINT and social media analysis platform that automates multi-platform data collection, entity resolution, narrative tracking, and predictive threat synthesis. A concurrent Playwright/Scrapling scraping fleet, a 3-tier sentiment and sarcasm cascade (rules, DeBERTa-v3, local/cloud LLM arbitration), dense-embedding semantic trend clustering, FalkorDB graph centrality, and a grounded RAG analyst chatbot behind a unified React command dashboard.",
   "displayTitle": "Multi-Agent OSINT & Predictive RAG Platform",
   "empty": false,
@@ -123,48 +171,6 @@
   "tagline": "End-to-end AI video pipeline for railway wagon inspection.",
   "template": false,
   "updated": "2026-12-07"
- },
- {
-  "description": "Self-hosted document retrieval with access control enforced in Qdrant. FastAPI queues PDF ingestion for an RQ worker; Docling extracts text and Markdown tables with page geometry, BGE-M3 produces dense and sparse embeddings (Nomic fallback), and retrieval is restricted by tenant, clearance, group membership and direct grants via short-lived read-only JWT scopes. Retrieved chunks carry source filename, content hash, page number and bounding boxes. PostgreSQL stores identities and job status; FalkorDB is provisioned for the graph phase.",
-  "displayTitle": "Access-Controlled Multimodal Retrieval System",
-  "empty": false,
-  "featured": false,
-  "files": 298,
-  "fork": false,
-  "forkCredit": null,
-  "id": "racked",
-  "language": "Python",
-  "liveDemo": null,
-  "metrics": [
-   {
-    "label": "Unit tests passing",
-    "source": "verified in repo",
-    "value": "25 / 25"
-   },
-   {
-    "label": "Leakage checks",
-    "source": "verified in repo",
-    "value": "6 users · 100 points"
-   }
-  ],
-  "name": "Racked",
-  "notes": "Phase 4 of the roadmap: PDF ingestion and secure retrieval are done; image OCR, audio transcription, graph retrieval and cited answers are planned. The Streamlit frontend is a placeholder until Phase 11.",
-  "repo": "https://github.com/AnkitBharadva/Racked",
-  "sealed": false,
-  "stack": [
-   "Python",
-   "FastAPI",
-   "Qdrant",
-   "Docling",
-   "BGE-M3",
-   "PostgreSQL",
-   "Docker"
-  ],
-  "stars": 0,
-  "synthetic": false,
-  "tagline": "Self-hosted document retrieval with access control enforced in Qdrant.",
-  "template": false,
-  "updated": "2026-12-05"
  },
  {
   "description": "A production-grade inference engine that classifies multilingual social media comments — English, Hindi, Hinglish, emojis, political memes and sarcasm — into sentiment, content moderation, stance and custom tasks. Local LLM inference via Ollama (Qwen3.5-9B / DeepSeek-V4-Pro) with one-token logprob letter readout, cyclic option-order debiasing, Platt temperature scaling and post-context KV prompt caching. FastAPI service with a web GUI and a Tkinter desktop GUI.",
