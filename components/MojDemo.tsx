@@ -9,13 +9,15 @@ import Link from "next/link";
  * - Sample 1 is REAL: the fully documented run from the Moj README's
  *   API reference (POST /analyze), with the README's exact labels and
  *   calibrated confidences for all three tasks.
- * - Samples 2 and 3 are SYNTHESIZED, added Dec 2026 at Ankit's
- *   explicit request so the picker matches his three-comment design.
- *   The Moj repo records no outputs for them, so their labels and
- *   percentages are plausible illustrations, NOT recorded runs — and
- *   the panel says so: their caption reads "Simulated response",
+ * - Samples 2 and 3 are REAL comments, taken Dec 26, 2026 at
+ *   Ankit's request from the Social Sherlock public sample dataset
+ *   (Instagram comments). Their labels and percentages are still
+ *   SYNTHESIZED illustrations — the Moj repo records no outputs for
+ *   them — and the panel says so: their caption reads "Real comment
+ *   from the Social Sherlock sample data — simulated response",
  *   while sample 1 keeps "Sample response from the Moj README".
  *   Never present the simulated numbers as Moj output anywhere else.
+ *   Commenter usernames are never shown.
  *
  * Moj itself runs locally on Ollama; nothing is computed in the
  * browser. The visitor's interaction is picking a comment and
@@ -24,6 +26,8 @@ type TaskResult = { label: string; confidence: number };
 type Sample = {
   comment: string;
   source: "recorded" | "simulated";
+  /** The comment itself is a real scraped comment (results simulated). */
+  realComment?: boolean;
   results: { sentiment: TaskResult; hate: TaskResult; support: TaskResult };
 };
 
@@ -38,8 +42,9 @@ const SAMPLES: Sample[] = [
     },
   },
   {
-    comment: "Yaar, audio bahut kharab tha",
+    comment: "Bhaiyo Kuch bada karo yaar Maja nahi aaraha hai",
     source: "simulated",
+    realComment: true,
     results: {
       sentiment: { label: "Negative", confidence: 89.42 },
       hate: { label: "Neither", confidence: 99.83 },
@@ -47,8 +52,9 @@ const SAMPLES: Sample[] = [
     },
   },
   {
-    comment: "Next episode kab aayega?",
+    comment: "Bhaiya howrah me kab ayoge...?",
     source: "simulated",
+    realComment: true,
     results: {
       sentiment: { label: "Neutral", confidence: 86.53 },
       hate: { label: "Neither", confidence: 99.94 },
@@ -141,7 +147,9 @@ export default function MojDemo() {
       <p className="mt-3 text-sm text-white/60">
         {sample.source === "recorded"
           ? "Sample response from the Moj README"
-          : "Simulated response — illustrative, not a recorded run"}
+          : sample.realComment
+            ? "Real comment from the Social Sherlock sample data — simulated response, not a recorded run"
+            : "Simulated response — illustrative, not a recorded run"}
       </p>
 
       <Link
