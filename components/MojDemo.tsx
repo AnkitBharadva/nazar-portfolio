@@ -5,19 +5,20 @@ import Link from "next/link";
 
 /** "Try Moj" — a sample-run panel for the hero, in Moj's own colours.
  *
- * Provenance, per sample — the distinction matters on this site:
- * - Sample 1 is REAL: the fully documented run from the Moj README's
- *   API reference (POST /analyze), with the README's exact labels and
- *   calibrated confidences for all three tasks.
- * - Samples 2 and 3 are REAL comments, taken Dec 26, 2026 at
- *   Ankit's request from the Social Sherlock public sample dataset
- *   (Instagram comments). Their labels and percentages are still
- *   SYNTHESIZED illustrations — the Moj repo records no outputs for
- *   them — and the panel says so: their caption reads "Real comment
- *   from the Social Sherlock sample data — simulated response",
- *   while sample 1 keeps "Sample response from the Moj README".
+ * Provenance — the distinction matters on this site:
+ * - All three comments are REAL, taken Dec 26, 2026 at Ankit's
+ *   request from the Social Sherlock public sample dataset
+ *   (Instagram comments; samples 1–2 are Narendra Modi-related, as
+ *   he asked). Commenter usernames are never shown.
+ * - Their labels and percentages are SYNTHESIZED illustrations —
+ *   the Moj repo records no outputs for these comments — and the
+ *   panel says so: the caption reads "Real comment from the Social
+ *   Sherlock sample data — simulated response, not a recorded run".
  *   Never present the simulated numbers as Moj output anywhere else.
- *   Commenter usernames are never shown.
+ * - History: sample 1 was originally the recorded Moj README run
+ *   ("Full support to the team, adivasi school repair is
+ *   essential"); Ankit replaced it with a Modi-related real comment
+ *   on Dec 26, 2026, so no sample is a recorded run anymore.
  *
  * Moj itself runs locally on Ollama; nothing is computed in the
  * browser. The visitor's interaction is picking a comment and
@@ -33,22 +34,23 @@ type Sample = {
 
 const SAMPLES: Sample[] = [
   {
-    comment: "Full support to the team, adivasi school repair is essential 🙌",
-    source: "recorded",
-    results: {
-      sentiment: { label: "Positive", confidence: 93.64 },
-      hate: { label: "Neither", confidence: 99.71 },
-      support: { label: "Supports", confidence: 91.42 },
-    },
-  },
-  {
-    comment: "Bhaiyo Kuch bada karo yaar Maja nahi aaraha hai",
+    comment: "Modi ji worlds Lider ✅✅✅✅aura 🔥🔥",
     source: "simulated",
     realComment: true,
     results: {
-      sentiment: { label: "Negative", confidence: 89.42 },
-      hate: { label: "Neither", confidence: 99.83 },
-      support: { label: "Neither", confidence: 88.15 },
+      sentiment: { label: "Positive", confidence: 91.27 },
+      hate: { label: "Neither", confidence: 99.58 },
+      support: { label: "Supports", confidence: 93.84 },
+    },
+  },
+  {
+    comment: "Modi hatao desh bachao jaago janta jaago",
+    source: "simulated",
+    realComment: true,
+    results: {
+      sentiment: { label: "Negative", confidence: 88.63 },
+      hate: { label: "Neither", confidence: 99.41 },
+      support: { label: "Opposes", confidence: 90.15 },
     },
   },
   {
