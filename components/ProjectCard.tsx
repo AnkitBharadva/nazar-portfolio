@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/lib/types";
 import EvilEye from "./EvilEye";
+import { SHOWCASE } from "@/lib/showcase";
 import LemonChilli from "./LemonChilli";
 
 function formatDate(iso: string): string {
@@ -196,6 +197,26 @@ export default function ProjectCard({
             className="font-mono text-xs text-accent underline underline-offset-2"
           >
             Live demo ↗
+          </a>
+        )}
+        {SHOWCASE[project.id]?.videoUrl && (
+          <a
+            href={SHOWCASE[project.id].videoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono text-xs text-accent underline underline-offset-2"
+          >
+            Demo ↗
+          </a>
+        )}
+        {SHOWCASE[project.id]?.sampleDataUrl && (
+          <a
+            href={SHOWCASE[project.id].sampleDataUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono text-xs text-accent underline underline-offset-2"
+          >
+            Sample data ↗
           </a>
         )}
         <Link

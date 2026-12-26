@@ -5,6 +5,7 @@ import SiteImage from "./SiteImage";
 import Link from "next/link";
 import type { Note, Project } from "@/lib/types";
 import type { RepoScreenshot } from "@/lib/screenshots";
+import { SHOWCASE } from "@/lib/showcase";
 import {
   getUnlockedServerSnapshot,
   getUnlockedSnapshot,
@@ -278,6 +279,55 @@ export default function CaseStudy({
                       </figcaption>
                     </figure>
                   ))}
+                </div>
+              </section>
+            )}
+
+            {SHOWCASE[project.id] && (
+              <section className="mt-12" data-reveal>
+                <h2 className="border-b border-hairline pb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+                  See it in action
+                </h2>
+                {SHOWCASE[project.id].videoId && (
+                  <div className="mt-4 border border-hairline bg-white p-2">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${SHOWCASE[project.id].videoId}`}
+                      title={`${project.name} — demo video`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="aspect-video w-full"
+                    />
+                  </div>
+                )}
+                {SHOWCASE[project.id].caption && (
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+                    {SHOWCASE[project.id].caption}
+                  </p>
+                )}
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {SHOWCASE[project.id].sampleDataUrl && (
+                    <a
+                      href={SHOWCASE[project.id].sampleDataUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-magnetic
+                      className="inline-block border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
+                    >
+                      Sample scraped dataset ↗
+                    </a>
+                  )}
+                  {SHOWCASE[project.id].videoUrl && (
+                    <a
+                      href={SHOWCASE[project.id].videoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-magnetic
+                      className="inline-block border border-ink px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                    >
+                      Watch on YouTube ↗
+                    </a>
+                  )}
                 </div>
               </section>
             )}
