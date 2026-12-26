@@ -138,12 +138,12 @@
   "metrics": [
    {
     "label": "Unit tests passing",
-    "source": "repo docs",
+    "source": "verified in repo",
     "value": "25 / 25"
    },
    {
     "label": "Leakage checks",
-    "source": "repo docs",
+    "source": "verified in repo",
     "value": "6 users · 100 points"
    }
   ],
